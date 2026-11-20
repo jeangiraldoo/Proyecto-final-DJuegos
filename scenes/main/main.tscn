@@ -1,49 +1,77 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bvkcei0f6dypw"]
 
-[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy.tscn" id="3_enemy"]
+[ext_resource type="Script" uid="uid://c1ahh8blqh1br" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bfg8xl8ctd83i" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://c100dibpe7mh0" path="res://assets/textures/burned_ground/base.jpg" id="3_6q06x"]
+[ext_resource type="PackedScene" uid="uid://da0wvlca6x26p" path="res://scenes/enemy/enemy.tscn" id="3_enemy"]
+[ext_resource type="Texture2D" uid="uid://dh6annsq6t3r3" path="res://assets/textures/environment/sky/cloudy_sunset.exr" id="4_l3cfh"]
+[ext_resource type="Texture2D" uid="uid://bxl0ajohvawg3" path="res://assets/textures/burned_ground/normal.png" id="4_ow5a4"]
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+albedo_texture = ExtResource("3_6q06x")
+normal_enabled = true
+normal_texture = ExtResource("4_ow5a4")
+uv1_scale = Vector3(20, 20, 20)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 size = Vector2(100, 100)
 
-[sub_resource type="StandardMaterial3D" id="Material_ground"]
-albedo_color = Color(0.5, 0.5, 0.5, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape_ground"]
 size = Vector3(100, 1, 100)
 
-[node name="Main" type="Node3D"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w1vby"]
+panorama = ExtResource("4_l3cfh")
+energy_multiplier = 0.1
+
+[sub_resource type="Sky" id="Sky_sr4ja"]
+sky_material = SubResource("PanoramaSkyMaterial_w1vby")
+
+[sub_resource type="Environment" id="Environment_ktem7"]
+background_mode = 2
+background_color = Color(1, 0, 0, 1)
+sky = SubResource("Sky_sr4ja")
+fog_light_color = Color(0.85130984, 0.85130984, 0.85130984, 1)
+fog_sky_affect = 0.251
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0.7331841, 0.73318416, 0.73318416, 1)
+volumetric_fog_emission_energy = 0.3
+volumetric_fog_sky_affect = 0.383
+
+[node name="Main" type="Node3D" unique_id=890338814]
 script = ExtResource("1_main")
 enemy_scene = ExtResource("3_enemy")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=277246219]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("PlaneMesh_ground")
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=708966698]
 material_override = SubResource("Material_ground")
+mesh = SubResource("PlaneMesh_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-position = Vector3(0, -0.5, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1591639229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape_ground")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-50, 30, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1285547195]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector3(0, 1, 0)
+[node name="Player" parent="." unique_id=1388267340 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="SpawnTimer" type="Timer" parent="."]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=88076877]
 wait_time = 2.0
 autostart = true
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=169379482]
 
-[node name="KillLabel" type="Label" parent="UI"]
+[node name="KillLabel" type="Label" parent="UI" unique_id=651814236]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 200.0
 offset_bottom = 46.0
 text = "Kills: 0"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470176553]
+environment = SubResource("Environment_ktem7")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
