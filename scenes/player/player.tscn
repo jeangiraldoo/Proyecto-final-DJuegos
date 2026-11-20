@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bfg8xl8ctd83i"]
 
 [ext_resource type="Script" uid="uid://ceemviw4w3ndv" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://dydx5ttvfe4w6" path="res://assets/ui/crosshair.png" id="2_dovo2"]
 
 [sub_resource type="StandardMaterial3D" id="Material_player"]
 albedo_color = Color(0.2, 0.4, 1, 1)
@@ -39,3 +40,30 @@ current = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, -0.5)
 material_override = SubResource("Material_gun")
 mesh = SubResource("BoxMesh_gun")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1537597717]
+layer = 3
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=535002991]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control" unique_id=372164693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer/Control/CenterContainer" unique_id=1487049310]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("2_dovo2")
+expand_mode = 1
+stretch_mode = 5
