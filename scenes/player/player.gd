@@ -12,11 +12,7 @@ var fire_cooldown := 0.0
 
 const INVENTORY_ACTIONS := ["num_one", "num_two", "num_three", "num_four", "num_five", "num_six", "num_seven", "num_eight", "num_nine"]
 
-var inventory : Array[Weapon] = [
-	preload("res://scenes/weapons/pistol/resource.tres"),
-	preload("res://scenes/weapons/shotgun/resource.tres"),
-	null, null, null, null, null, null, null
-]
+var inventory : Array[Weapon] = [null, null, null, null, null, null, null, null, null]
 
 var curr_weapon: Weapon
 var held_object: Node3D
