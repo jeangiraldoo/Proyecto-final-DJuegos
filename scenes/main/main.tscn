@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://da0wvlca6x26p" path="res://scenes/enemy/enemy.tscn" id="3_enemy"]
 [ext_resource type="Texture2D" uid="uid://dh6annsq6t3r3" path="res://assets/textures/environment/sky/cloudy_sunset.exr" id="4_l3cfh"]
 [ext_resource type="Texture2D" uid="uid://bxl0ajohvawg3" path="res://assets/textures/burned_ground/normal.png" id="4_ow5a4"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/weapon_pickup.tscn" id="5_pickup"]
+[ext_resource type="Resource" uid="uid://cnqogjxt1hr5m" path="res://scenes/weapons/shotgun/resource.tres" id="6_shotgun"]
+[ext_resource type="Resource" uid="uid://b4v1gp8ax2mv3" path="res://scenes/weapons/pistol/resource.tres" id="7_pistol"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -73,5 +76,13 @@ text = "Kills: 0"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470176553]
 environment = SubResource("Environment_ktem7")
+
+[node name="ShotgunPickup" parent="." instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -4)
+weapon = ExtResource("6_shotgun")
+
+[node name="PistolPickup" parent="." instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4)
+weapon = ExtResource("7_pistol")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -47,6 +47,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				break
 
 
+func add_weapon(weapon: Weapon) -> bool:
+	var slot := inventory.find(null)
+	if slot == -1:
+		return false
+
+	inventory[slot] = weapon
+	if not curr_weapon:
+		equip_inventory_item(slot)
+	return true
+
+
 func equip_inventory_item(slot: int):
 	if not inventory[slot]:
 		return
