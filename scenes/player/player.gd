@@ -10,6 +10,16 @@ var fire_cooldown := 0.0
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 
+const INVENTORY_ACTIONS := ["num_one", "num_two", "num_three", "num_four", "num_five", "num_six", "num_seven", "num_eight", "num_nine"]
+
+var inventory : Array[Weapon] = [
+	preload("res://scenes/weapons/pistol/resource.tres"),
+	preload("res://scenes/weapons/shotgun/resource.tres"),
+	null, null, null, null, null, null, null
+]
+
+var curr_weapon: Weapon
+var held_object: Node3D
 
 func _ready() -> void:
 	add_to_group("player")
@@ -30,6 +40,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, -PI / 2.0, PI / 2.0)
+	else:
+		for slot in INVENTORY_ACTIONS.size():
+			if event.is_action_pressed(INVENTORY_ACTIONS[slot]):
+				equip_inventory_item(slot)
+				break
+
+
+func equip_inventory_item(slot: int):
+	if not inventory[slot]:
+		return
+	
+	if held_object:
+		print("previous weapon: ", curr_weapon.name)
+		camera.remove_child(held_object)
+		held_object.queue_free()
+		
+	print("Slot: ", slot)
+		
+	curr_weapon = inventory[slot]
+		
+	held_object = curr_weapon.scene.instantiate()
+	held_object.weapon_data = curr_weapon
+	held_object.position = Vector3(0.9, held_object.position.y, -0.8)
+	
+	camera.add_child(held_object)
+	
+	print("new weapon: ", curr_weapon.name)
 
 
 func _physics_process(delta: float) -> void:
@@ -49,17 +86,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if Input.is_action_pressed("shoot"):
+		use_weapon(delta)
+		
+		
+func use_weapon(delta):
+	if not curr_weapon:
+		return
+
 	fire_cooldown -= delta
-	if Input.is_action_pressed("shoot") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and fire_cooldown <= 0.0:
-		fire_cooldown = fire_rate
-		_shoot()
+	if not(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and fire_cooldown <= 0.0):
+		return
 
-
-func _shoot() -> void:
-	var from := camera.global_position
-	var to := from - camera.global_basis.z * 100.0
-	var query := PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [get_rid()]
-	var result := get_world_3d().direct_space_state.intersect_ray(query)
-	if result and result.collider.has_method("take_damage"):
-		result.collider.take_damage(1)
+	fire_cooldown = fire_rate
+	held_object.shoot(camera, $".")

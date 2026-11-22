@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bn4pe5kspo80p"]
+
+[ext_resource type="Script" uid="uid://b07jbfd75b7yw" path="res://scenes/weapons/pistol/script.gd" id="1_unxgq"]
+
+[sub_resource type="StandardMaterial3D" id="Material_gun"]
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun"]
+size = Vector3(0.12, 0.12, 0.6)
+
+[node name="Gun" type="Node3D" unique_id=46068568]
+script = ExtResource("1_unxgq")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2096390233]
+material_override = SubResource("Material_gun")
+mesh = SubResource("BoxMesh_gun")
