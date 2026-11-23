@@ -40,6 +40,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		use_weapon()
+	elif event.is_action_pressed("shoot"):
+		use_weapon()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -111,16 +114,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("shoot"):
-		use_weapon(delta)
-		
-		
-func use_weapon(delta):
-	if not curr_weapon:
-		return
-
 	fire_cooldown -= delta
-	if not(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and fire_cooldown <= 0.0):
+	if Input.is_action_pressed("shoot"):
+		use_weapon()
+
+
+func use_weapon() -> void:
+	if not curr_weapon or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or fire_cooldown > 0.0:
 		return
 
 	fire_cooldown = fire_rate
