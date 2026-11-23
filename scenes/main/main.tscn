@@ -74,6 +74,56 @@ offset_right = 200.0
 offset_bottom = 46.0
 text = "Kills: 0"
 
+[node name="HealthBar" type="ProgressBar" parent="UI"]
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 260.0
+offset_bottom = 76.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="GameOverLayer" type="CanvasLayer" parent="."]
+layer = 10
+process_mode = 3
+
+[node name="GameOver" type="ColorRect" parent="GameOverLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverLayer/GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverLayer/GameOver/CenterContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Kills: 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "Restart"
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470176553]
 environment = SubResource("Environment_ktem7")
 
@@ -86,3 +136,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4)
 weapon = ExtResource("7_pistol")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

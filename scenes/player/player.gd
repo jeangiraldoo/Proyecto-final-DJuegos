@@ -1,11 +1,18 @@
+class_name Player
 extends CharacterBody3D
+
+signal health_changed(current: int, maximum: int)
+signal died
 
 @export var speed := 6.0
 @export var mouse_sensitivity := 0.002
 @export var fire_rate := 0.2
+@export var max_health := 100
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var fire_cooldown := 0.0
+var health: int
+var dead := false
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -19,6 +26,7 @@ var held_object: Node3D
 
 func _ready() -> void:
 	add_to_group("player")
+	health = max_health
 	
 	if not InputMap.has_action("shoot"):
 		InputMap.add_action("shoot")
@@ -41,6 +49,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed(INVENTORY_ACTIONS[slot]):
 				equip_inventory_item(slot)
 				break
+
+
+func take_damage(amount: int) -> void:
+	if dead:
+		return
+	health = maxi(health - amount, 0)
+	health_changed.emit(health, max_health)
+	if health == 0:
+		dead = true
+		died.emit()
 
 
 func add_weapon(weapon: Weapon) -> bool:
