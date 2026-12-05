@@ -7,5 +7,7 @@
 script = ExtResource("1_0cwek")
 name = "Pistol"
 damage = 15
+magazine_size = 12
+reserve_size = 48
 scene = ExtResource("1_ae73q")
 metadata/_custom_type_script = "uid://djt8jms1xapr5"

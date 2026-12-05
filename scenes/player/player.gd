@@ -17,6 +17,7 @@ var dead := false
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var ammo_label: Label = $CanvasLayer/AmmoLabel
 
 const INVENTORY_ACTIONS := ["num_one", "num_two", "num_three", "num_four", "num_five", "num_six", "num_seven", "num_eight", "num_nine"]
 
@@ -45,6 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_weapon()
 	elif event.is_action_pressed("shoot"):
 		use_weapon()
+	elif event.is_action_pressed("reload"):
+		reload_weapon()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -67,7 +70,7 @@ func take_damage(amount: int) -> void:
 
 
 func add_weapon(weapon: Weapon) -> bool:
-	return add_item(weapon)
+	return add_item(weapon.make_instance())
 
 
 func add_item(item: Resource) -> bool:
@@ -103,6 +106,7 @@ func equip_inventory_item(slot: int):
 	camera.add_child(held_object)
 	
 	print("new item: ", curr_item.name)
+	update_ammo_label()
 
 
 func heal(amount: int) -> void:
@@ -120,6 +124,28 @@ func use_herb() -> void:
 	held_object = null
 	curr_item = null
 	curr_slot = -1
+	update_ammo_label()
+
+
+func reload_weapon() -> void:
+	var weapon := curr_item as Weapon
+	if not weapon:
+		return
+
+	var amount := mini(weapon.magazine_size - weapon.ammo, weapon.reserve_ammo)
+	if amount <= 0:
+		return
+	weapon.ammo += amount
+	weapon.reserve_ammo -= amount
+	update_ammo_label()
+
+
+func update_ammo_label() -> void:
+	var weapon := curr_item as Weapon
+	if weapon:
+		ammo_label.text = "%d / %d" % [weapon.ammo, weapon.reserve_ammo]
+	else:
+		ammo_label.text = ""
 
 
 func _physics_process(delta: float) -> void:
@@ -154,8 +180,11 @@ func use_weapon() -> void:
 		use_herb()
 		return
 
-	if fire_cooldown > 0.0:
+	var weapon := curr_item as Weapon
+	if fire_cooldown > 0.0 or weapon.ammo <= 0:
 		return
 
 	fire_cooldown = fire_rate
+	weapon.ammo -= 1
+	update_ammo_label()
 	held_object.shoot(camera, $".")
