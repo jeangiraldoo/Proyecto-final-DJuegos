@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/Weapon.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/knife/scene.tscn" id="2_knife_scene"]
+
+[resource]
+script = ExtResource("1_weapon")
+name = "Knife"
+damage = 35
+magazine_size = 0
+reserve_size = 0
+melee = true
+scene = ExtResource("2_knife_scene")

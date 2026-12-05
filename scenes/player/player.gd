@@ -152,7 +152,7 @@ func reload_weapon() -> void:
 
 func update_ammo_label() -> void:
 	var weapon := curr_item as Weapon
-	if weapon:
+	if weapon and not weapon.melee:
 		ammo_label.text = "%d / %d" % [weapon.ammo, weapon.reserve_ammo]
 	else:
 		ammo_label.text = ""
@@ -191,10 +191,11 @@ func use_weapon() -> void:
 		return
 
 	var weapon := curr_item as Weapon
-	if fire_cooldown > 0.0 or weapon.ammo <= 0:
+	if fire_cooldown > 0.0 or (not weapon.melee and weapon.ammo <= 0):
 		return
 
 	fire_cooldown = fire_rate
-	weapon.ammo -= 1
-	update_ammo_label()
+	if not weapon.melee:
+		weapon.ammo -= 1
+		update_ammo_label()
 	held_object.shoot(camera, $".")

@@ -7,6 +7,7 @@ class_name Weapon
 @export var scene: PackedScene
 @export var magazine_size: int
 @export var reserve_size: int
+@export var melee := false
 
 var ammo: int
 var reserve_ammo: int
