@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/pickups/ammo_pickup.gd" id="1_ammo_pickup"]
+
+[sub_resource type="StandardMaterial3D" id="Material_ammo"]
+albedo_color = Color(0.8, 0.7, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ammo"]
+size = Vector3(0.4, 0.2, 0.3)
+
+[sub_resource type="SphereShape3D" id="SphereShape_ammo_pickup"]
+radius = 1.5
+
+[node name="AmmoPickup" type="Area3D"]
+script = ExtResource("1_ammo_pickup")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("Material_ammo")
+mesh = SubResource("BoxMesh_ammo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape_ammo_pickup")

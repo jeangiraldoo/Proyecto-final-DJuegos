@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://b4v1gp8ax2mv3" path="res://scenes/weapons/pistol/resource.tres" id="7_pistol"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/herb_pickup.tscn" id="8_herb_pickup"]
 [ext_resource type="Resource" path="res://scenes/herb/resource.tres" id="9_herb"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/ammo_pickup.tscn" id="10_ammo_pickup"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -144,6 +145,16 @@ herb = ExtResource("9_herb")
 [node name="HerbPickup2" parent="." instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 3)
 herb = ExtResource("9_herb")
+
+[node name="PistolAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 1)
+weapon = ExtResource("7_pistol")
+amount = 12
+
+[node name="ShotgunAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, 1)
+weapon = ExtResource("6_shotgun")
+amount = 6
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

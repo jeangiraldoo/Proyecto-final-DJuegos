@@ -1,0 +1,27 @@
+extends Area3D
+
+@export var weapon: Weapon
+@export var amount := 12
+
+var player: Node3D
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player"):
+		player = body
+
+
+func _on_body_exited(body: Node3D) -> void:
+	if body == player:
+		player = null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player and event.is_action_pressed("interact") and player.add_ammo(weapon, amount):
+		get_viewport().set_input_as_handled()
+		queue_free()

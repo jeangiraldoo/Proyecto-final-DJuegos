@@ -73,6 +73,16 @@ func add_weapon(weapon: Weapon) -> bool:
 	return add_item(weapon.make_instance())
 
 
+func add_ammo(weapon: Weapon, amount: int) -> bool:
+	for item in inventory:
+		var owned := item as Weapon
+		if owned and owned.name == weapon.name and owned.reserve_ammo < owned.reserve_size:
+			owned.reserve_ammo = mini(owned.reserve_ammo + amount, owned.reserve_size)
+			update_ammo_label()
+			return true
+	return false
+
+
 func add_item(item: Resource) -> bool:
 	var slot := inventory.find(null)
 	if slot == -1:
