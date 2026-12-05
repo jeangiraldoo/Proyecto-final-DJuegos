@@ -8,20 +8,42 @@ signal died
 @export var contact_damage := 10
 @export var attack_range := 1.0
 @export var attack_cooldown := 1.0
+@export var weapon_pool: Array[Resource]
+@export var ammo_pool: Array[Resource]
+@export var item_pool: Array[Resource]
+@export_range(0.0, 1.0) var weapon_drop_chance := 0.25
+@export_range(0.0, 1.0) var ammo_drop_chance := 0.25
+@export_range(0.0, 1.0) var item_drop_chance := 0.1
 
 const BAR_WIDTH := 1.2
 const BAR_HEIGHT := 0.16
+const WEAPON_PICKUP := preload("res://scenes/pickups/weapon_pickup.tscn")
+const HERB_PICKUP := preload("res://scenes/pickups/herb_pickup.tscn")
+const AMMO_PICKUP := preload("res://scenes/pickups/ammo_pickup.tscn")
 
 var health: int
 var player: Player
 var attack_timer := 0.0
 var health_bar: MeshInstance3D
+var inventory: Array[Resource] = []
+var ammo_inventory: Array[Resource] = []
+var dead := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	health = max_health
 	player = get_tree().get_first_node_in_group("player") as Player
 	_create_health_bar()
+	_roll_inventory()
+
+
+func _roll_inventory() -> void:
+	if not weapon_pool.is_empty() and randf() < weapon_drop_chance:
+		inventory.append(weapon_pool.pick_random())
+	if not ammo_pool.is_empty() and randf() < ammo_drop_chance:
+		ammo_inventory.append(ammo_pool.pick_random())
+	if not item_pool.is_empty() and randf() < item_drop_chance:
+		inventory.append(item_pool.pick_random())
 
 
 func _physics_process(delta: float) -> void:
@@ -50,11 +72,39 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if dead:
+		return
 	health = maxi(health - amount, 0)
 	_update_health_bar()
 	if health == 0:
+		dead = true
 		died.emit()
+		_drop_inventory()
 		queue_free()
+
+
+func _drop_inventory() -> void:
+	for item in inventory:
+		var pickup
+		if item is Weapon:
+			pickup = WEAPON_PICKUP.instantiate()
+			pickup.weapon = item
+		else:
+			pickup = HERB_PICKUP.instantiate()
+			pickup.herb = item
+		_place_on_ground(pickup)
+
+	for weapon in ammo_inventory:
+		var pickup = AMMO_PICKUP.instantiate()
+		pickup.weapon = weapon
+		pickup.amount = weapon.magazine_size
+		_place_on_ground(pickup)
+
+
+func _place_on_ground(pickup: Node3D) -> void:
+	var offset := Vector3(randf_range(-0.5, 0.5), 0.0, randf_range(-0.5, 0.5))
+	get_parent().add_child(pickup)
+	pickup.global_position = Vector3(global_position.x, 0.1, global_position.z) + offset
 
 
 func _create_health_bar() -> void:
