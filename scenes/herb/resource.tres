@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Herb" format=3]
+
+[ext_resource type="Script" path="res://scenes/herb/Herb.gd" id="1_herb"]
+[ext_resource type="PackedScene" path="res://scenes/herb/scene.tscn" id="2_herb_scene"]
+
+[resource]
+script = ExtResource("1_herb")
+name = "Herb"
+heal_amount = 20
+scene = ExtResource("2_herb_scene")

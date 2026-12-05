@@ -20,9 +20,10 @@ var dead := false
 
 const INVENTORY_ACTIONS := ["num_one", "num_two", "num_three", "num_four", "num_five", "num_six", "num_seven", "num_eight", "num_nine"]
 
-var inventory : Array[Weapon] = [null, null, null, null, null, null, null, null, null]
+var inventory : Array[Resource] = [null, null, null, null, null, null, null, null, null]
 
-var curr_weapon: Weapon
+var curr_item: Resource
+var curr_slot := -1
 var held_object: Node3D
 
 func _ready() -> void:
@@ -66,12 +67,16 @@ func take_damage(amount: int) -> void:
 
 
 func add_weapon(weapon: Weapon) -> bool:
+	return add_item(weapon)
+
+
+func add_item(item: Resource) -> bool:
 	var slot := inventory.find(null)
 	if slot == -1:
 		return false
 
-	inventory[slot] = weapon
-	if not curr_weapon:
+	inventory[slot] = item
+	if not curr_item:
 		equip_inventory_item(slot)
 	return true
 
@@ -81,21 +86,40 @@ func equip_inventory_item(slot: int):
 		return
 	
 	if held_object:
-		print("previous weapon: ", curr_weapon.name)
+		print("previous item: ", curr_item.name)
 		camera.remove_child(held_object)
 		held_object.queue_free()
 		
 	print("Slot: ", slot)
 		
-	curr_weapon = inventory[slot]
+	curr_item = inventory[slot]
+	curr_slot = slot
 		
-	held_object = curr_weapon.scene.instantiate()
-	held_object.weapon_data = curr_weapon
+	held_object = curr_item.scene.instantiate()
+	if curr_item is Weapon:
+		held_object.weapon_data = curr_item
 	held_object.position = Vector3(0.9, held_object.position.y, -0.8)
 	
 	camera.add_child(held_object)
 	
-	print("new weapon: ", curr_weapon.name)
+	print("new item: ", curr_item.name)
+
+
+func heal(amount: int) -> void:
+	if dead:
+		return
+	health = mini(health + amount, max_health)
+	health_changed.emit(health, max_health)
+
+
+func use_herb() -> void:
+	heal(curr_item.heal_amount)
+	inventory[curr_slot] = null
+	camera.remove_child(held_object)
+	held_object.queue_free()
+	held_object = null
+	curr_item = null
+	curr_slot = -1
 
 
 func _physics_process(delta: float) -> void:
@@ -118,12 +142,19 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	fire_cooldown -= delta
-	if Input.is_action_pressed("shoot"):
+	if Input.is_action_pressed("shoot") and curr_item is Weapon:
 		use_weapon()
 
 
 func use_weapon() -> void:
-	if not curr_weapon or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or fire_cooldown > 0.0:
+	if not curr_item or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+
+	if curr_item is Herb:
+		use_herb()
+		return
+
+	if fire_cooldown > 0.0:
 		return
 
 	fire_cooldown = fire_rate

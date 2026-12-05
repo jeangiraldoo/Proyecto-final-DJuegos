@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/pickups/herb_pickup.gd" id="1_herb_pickup"]
+
+[sub_resource type="SphereShape3D" id="SphereShape_herb_pickup"]
+radius = 1.5
+
+[node name="HerbPickup" type="Area3D"]
+script = ExtResource("1_herb_pickup")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape_herb_pickup")
