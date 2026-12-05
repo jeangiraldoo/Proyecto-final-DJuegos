@@ -8,6 +8,7 @@ signal died
 @export var mouse_sensitivity := 0.002
 @export var fire_rate := 0.2
 @export var max_health := 100
+@export var jump_velocity := 4.5
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var fire_cooldown := 0.0
@@ -100,6 +101,8 @@ func equip_inventory_item(slot: int):
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = jump_velocity
 
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
