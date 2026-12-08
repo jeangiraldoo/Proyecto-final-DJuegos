@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dvhtrfobunyl"]
+
+[ext_resource type="PackedScene" uid="uid://b1elcaluststh" path="res://assets/models/environment/props/rocks/rocks-medium.glb" id="1_vdf2u"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_f4mk7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6hvw"]
+albedo_texture = ExtResource("2_f4mk7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkhco"]
+size = Vector3(1, 1.0284424, 1)
+
+[node name="rocks_medium" type="StaticBody3D" unique_id=1760645485]
+
+[node name="rocks-medium2" parent="." unique_id=2076189238 instance=ExtResource("1_vdf2u")]
+
+[node name="rocks-medium" parent="rocks-medium2" index="0" unique_id=498230987]
+material_override = SubResource("StandardMaterial3D_b6hvw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=574687790]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.6358688, 0)
+shape = SubResource("BoxShape3D_wkhco")
+
+[editable path="rocks-medium2"]

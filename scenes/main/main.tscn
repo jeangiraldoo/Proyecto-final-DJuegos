@@ -7,12 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://dh6annsq6t3r3" path="res://assets/textures/environment/sky/cloudy_sunset.exr" id="4_l3cfh"]
 [ext_resource type="Texture2D" uid="uid://bxl0ajohvawg3" path="res://assets/textures/burned_ground/normal.png" id="4_ow5a4"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/weapon_pickup.tscn" id="5_pickup"]
+[ext_resource type="Resource" uid="uid://bi7prtsu8dqpj" path="res://scenes/weapons/rifle/resource.tres" id="6_nvumn"]
 [ext_resource type="Resource" uid="uid://cnqogjxt1hr5m" path="res://scenes/weapons/shotgun/resource.tres" id="6_shotgun"]
 [ext_resource type="Resource" uid="uid://b4v1gp8ax2mv3" path="res://scenes/weapons/pistol/resource.tres" id="7_pistol"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/herb_pickup.tscn" id="8_herb_pickup"]
 [ext_resource type="Resource" path="res://scenes/herb/resource.tres" id="9_herb"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/ammo_pickup.tscn" id="10_ammo_pickup"]
 [ext_resource type="Resource" path="res://scenes/weapons/knife/resource.tres" id="11_knife"]
+[ext_resource type="PackedScene" uid="uid://b055eeyfeyqb5" path="res://scenes/environment/trees/arbol_nevado_decorado.tscn" id="14_7smn1"]
+[ext_resource type="PackedScene" uid="uid://bk66d5db60qb" path="res://scenes/environment/houses/large_house.tscn" id="15_hxu8e"]
+[ext_resource type="PackedScene" uid="uid://dc6eyeipn250m" path="res://scenes/environment/houses/small_house.tscn" id="15_raeie"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -59,6 +63,10 @@ mesh = SubResource("PlaneMesh_ground")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape_ground")
 
+[node name="RiflePickup" parent="." unique_id=1499575823 instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3371954)
+weapon = ExtResource("6_nvumn")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1285547195]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 
@@ -78,20 +86,19 @@ offset_right = 200.0
 offset_bottom = 46.0
 text = "Kills: 0"
 
-[node name="HealthBar" type="ProgressBar" parent="UI"]
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=71014669]
 offset_left = 20.0
 offset_top = 52.0
 offset_right = 260.0
 offset_bottom = 76.0
-max_value = 100.0
 value = 100.0
 show_percentage = false
 
-[node name="GameOverLayer" type="CanvasLayer" parent="."]
-layer = 10
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1276119247]
 process_mode = 3
+layer = 10
 
-[node name="GameOver" type="ColorRect" parent="GameOverLayer"]
+[node name="GameOver" type="ColorRect" parent="GameOverLayer" unique_id=233091421]
 process_mode = 3
 visible = false
 anchors_preset = 15
@@ -101,7 +108,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7)
 
-[node name="CenterContainer" type="CenterContainer" parent="GameOverLayer/GameOver"]
+[node name="CenterContainer" type="CenterContainer" parent="GameOverLayer/GameOver" unique_id=894073784]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -109,21 +116,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameOverLayer/GameOver/CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverLayer/GameOver/CenterContainer" unique_id=773645191]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=1462048767]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=455891157]
 layout_mode = 2
 text = "Kills: 0"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=1591953932]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 text = "Restart"
@@ -131,35 +138,49 @@ text = "Restart"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470176553]
 environment = SubResource("Environment_ktem7")
 
-[node name="ShotgunPickup" parent="." instance=ExtResource("5_pickup")]
+[node name="ShotgunPickup" parent="." unique_id=1942606495 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -4)
 weapon = ExtResource("6_shotgun")
 
-[node name="PistolPickup" parent="." instance=ExtResource("5_pickup")]
+[node name="PistolPickup" parent="." unique_id=904096167 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4)
 weapon = ExtResource("7_pistol")
 
-[node name="HerbPickup" parent="." instance=ExtResource("8_herb_pickup")]
+[node name="HerbPickup" parent="." unique_id=1067858878 instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -7)
 herb = ExtResource("9_herb")
 
-[node name="HerbPickup2" parent="." instance=ExtResource("8_herb_pickup")]
+[node name="HerbPickup2" parent="." unique_id=1358956727 instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 3)
 herb = ExtResource("9_herb")
 
-[node name="KnifePickup" parent="." instance=ExtResource("5_pickup")]
+[node name="KnifePickup" parent="." unique_id=815184275 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2)
 weapon = ExtResource("11_knife")
 
-[node name="PistolAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+[node name="PistolAmmoPickup" parent="." unique_id=176806636 instance=ExtResource("10_ammo_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 1)
 weapon = ExtResource("7_pistol")
-amount = 12
 
-[node name="ShotgunAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+[node name="ShotgunAmmoPickup" parent="." unique_id=1380106593 instance=ExtResource("10_ammo_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, 1)
 weapon = ExtResource("6_shotgun")
 amount = 6
+
+[node name="Environment" type="Node3D" parent="." unique_id=43438428]
+
+[node name="Trees" type="Node3D" parent="Environment" unique_id=393409531]
+
+[node name="ArbolNevadoDecorado" parent="Environment/Trees" unique_id=2081754269 instance=ExtResource("14_7smn1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 5.4962087, 0.121019006, 2.5276718)
+
+[node name="Houses" type="Node3D" parent="Environment" unique_id=1958080483]
+
+[node name="large_house" parent="Environment/Houses" unique_id=420768026 instance=ExtResource("15_hxu8e")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -14.764093, -2.3997262, 0)
+
+[node name="small_house" parent="Environment/Houses" unique_id=1754504434 instance=ExtResource("15_raeie")]
+transform = Transform3D(-2.4, 0, -2.0981467e-07, 0, 2.4, 0, 2.0981467e-07, 0, -2.4, 0, -2.3831458, 13.379706)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

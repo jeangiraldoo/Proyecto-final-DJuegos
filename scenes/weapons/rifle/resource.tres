@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bi7prtsu8dqpj"]
+
+[ext_resource type="PackedScene" uid="uid://bou7t6r1ejlf4" path="res://scenes/weapons/rifle/rifle.tscn" id="1_af7wa"]
+[ext_resource type="Script" uid="uid://djt8jms1xapr5" path="res://scenes/weapons/Weapon.gd" id="2_1avrx"]
+
+[resource]
+script = ExtResource("2_1avrx")
+name = "Rifle"
+damage = 25
+scene = ExtResource("1_af7wa")
+magazine_size = 20
+reserve_size = 120
+metadata/_custom_type_script = "uid://djt8jms1xapr5"

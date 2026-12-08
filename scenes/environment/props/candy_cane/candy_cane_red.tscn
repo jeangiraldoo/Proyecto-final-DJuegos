@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ydkfmp1nujua"]
+
+[ext_resource type="PackedScene" uid="uid://s1ox6k2mdrrt" path="res://assets/models/environment/props/candy_cane/candy-cane-red.glb" id="1_i2qa7"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_crskp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crskp"]
+albedo_texture = ExtResource("2_crskp")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(0.29431152, 0.41107178, 0.103759766)
+
+[node name="candy_cane_green" type="StaticBody3D" unique_id=464911915]
+
+[node name="candy-cane-red2" parent="." unique_id=1274520112 instance=ExtResource("1_i2qa7")]
+
+[node name="candy-cane-red" parent="candy-cane-red2" index="0" unique_id=1644653933]
+surface_material_override/0 = SubResource("StandardMaterial3D_crskp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=348309346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019975066, 0.21517944, 0.00036621094)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="candy-cane-red2"]

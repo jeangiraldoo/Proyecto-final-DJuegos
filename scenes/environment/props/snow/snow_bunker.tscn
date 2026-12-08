@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2i00sc6j5i6y"]
+
+[ext_resource type="PackedScene" uid="uid://di2ckbfni6bec" path="res://assets/models/environment/props/snow/snow-bunker.glb" id="1_3x7b8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(1.5758057, 0.4824829, 0.7397461)
+
+[node name="snow_bunker" type="StaticBody3D" unique_id=2103173947]
+
+[node name="snow-bunker2" parent="." unique_id=2061786301 instance=ExtResource("1_3x7b8")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1536593297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08538818, 0.25875854, 0.13012695)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="snow-bunker2"]

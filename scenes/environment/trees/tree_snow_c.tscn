@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bc8uuiyeof4cn"]
+
+[ext_resource type="PackedScene" uid="uid://bgrv83jks73f3" path="res://assets/models/environment/trees/tree-snow-c.glb" id="1_vlww3"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_ylgmq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4k3d"]
+albedo_texture = ExtResource("2_ylgmq")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b7otu"]
+
+[node name="tree-snow-c" type="StaticBody3D" unique_id=314698328]
+
+[node name="tree-snow-c2" parent="." unique_id=873756868 instance=ExtResource("1_vlww3")]
+
+[node name="tree-snow-c" parent="tree-snow-c2" index="0" unique_id=1211073280]
+material_override = SubResource("StandardMaterial3D_h4k3d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1860626266]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.2944472, 0)
+shape = SubResource("CylinderShape3D_b7otu")
+
+[editable path="tree-snow-c2"]

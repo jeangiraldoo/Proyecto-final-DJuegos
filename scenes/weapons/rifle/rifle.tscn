@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bou7t6r1ejlf4"]
+
+[ext_resource type="PackedScene" uid="uid://d2tgng7ruuj16" path="res://assets/models/weapons/rifle/submachine-gun.glb" id="1_ch8gi"]
+[ext_resource type="Script" uid="uid://cg1k1al1nsyq6" path="res://scenes/weapons/rifle/rifle.gd" id="1_upv3j"]
+[ext_resource type="AudioStream" uid="uid://fcu0yt8303g5" path="res://assets/sounds/disparo_rifle.wav" id="3_hx47o"]
+
+[node name="Rifle" type="Node3D" unique_id=1160798457]
+script = ExtResource("1_upv3j")
+
+[node name="Submachine Gun" parent="." unique_id=616732425 instance=ExtResource("1_ch8gi")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, -0.2, -0.4, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1579542357]
+stream = ExtResource("3_hx47o")
+max_polyphony = 4
+
+[editable path="Submachine Gun"]

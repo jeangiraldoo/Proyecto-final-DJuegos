@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bv60lhtyt6jy5"]
+
+[ext_resource type="Script" uid="uid://2g58x1jjttsa" path="res://scenes/environment/props/lights/guirnalda_luces_cascada.gd" id="1_l3wkw"]
+[ext_resource type="PackedScene" uid="uid://dbxpmqqiwwyyt" path="res://assets/models/environment/props/lights/lights-colored.glb" id="2_2fhui"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="3_msiah"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n86c6"]
+albedo_texture = ExtResource("3_msiah")
+
+[node name="GuirnaldaLuces" type="Node3D" unique_id=508068254]
+script = ExtResource("1_l3wkw")
+
+[node name="lights-colored2" parent="." unique_id=919289429 instance=ExtResource("2_2fhui")]
+
+[node name="lights-colored" parent="lights-colored2" index="0" unique_id=1216427773]
+surface_material_override/0 = SubResource("StandardMaterial3D_n86c6")
+
+[node name="Timer" type="Timer" parent="." unique_id=438024044]
+wait_time = 0.4
+autostart = true
+
+[node name="Luces" type="Node3D" parent="." unique_id=1279993851]
+
+[node name="Foco1" type="Node3D" parent="Luces" unique_id=1448896763]
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Luces/Foco1" unique_id=779203897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35727552, 0.13854873, -0.049705848)
+light_color = Color(1, 0.27450982, 0.24705882, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Luces/Foco1" unique_id=169214752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35727552, 0.13854873, 0.06864506)
+light_color = Color(1, 0.27450982, 0.24705882, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="Foco2" type="Node3D" parent="Luces" unique_id=1419569159]
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Luces/Foco2" unique_id=1314416251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17625083, 0.06678924, -0.052700892)
+light_color = Color(0.14609209, 0.74500734, 0.9513505, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Luces/Foco2" unique_id=771184818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17625083, 0.06678924, 0.049210384)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="Foco3" type="Node3D" parent="Luces" unique_id=1964346365]
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Luces/Foco3" unique_id=1008060845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014051124, 0.04902172, 0.06864506)
+light_color = Color(0.92126954, 0.7745747, 0.17782345, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Luces/Foco3" unique_id=1960630893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044579804, 0.04902172, -0.04326211)
+light_color = Color(0.92156863, 0.7764706, 0.1764706, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="Foco4" type="Node3D" parent="Luces" unique_id=430584115]
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Luces/Foco4" unique_id=895396815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17262591, 0.063127525, 0.05209768)
+light_color = Color(0.3234256, 0.78693366, 0.5076627, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Luces/Foco4" unique_id=828808344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1896301, 0.06312754, -0.04668866)
+light_color = Color(0.3234256, 0.78693366, 0.5076627, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="Foco5" type="Node3D" parent="Luces" unique_id=2093076116]
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Luces/Foco5" unique_id=368504896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37490833, 0.12931016, -0.03858289)
+light_color = Color(0.94285434, 0.125936, 0.8478786, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/Foco5" unique_id=1962353047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3631103, 0.12931016, 0.06864506)
+light_color = Color(0.9411765, 0.1254902, 0.84705883, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="lights-colored2"]

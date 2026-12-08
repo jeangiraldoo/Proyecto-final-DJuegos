@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://dc6eyeipn250m"]
+
+[ext_resource type="PackedScene" uid="uid://dn3x4tgx25u1m" path="res://assets/models/environment/houses/small-house/cabin-roof-snow-chimney.glb" id="1_vnpiw"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_cjqix"]
+[ext_resource type="PackedScene" uid="uid://ytgw2mluqibk" path="res://assets/models/environment/houses/small-house/cabin-roof-snow.glb" id="3_rmkyr"]
+[ext_resource type="PackedScene" uid="uid://c6hcde2468gs7" path="res://assets/models/environment/houses/small-house/cabin-door-rotate.glb" id="4_crbp8"]
+[ext_resource type="Script" uid="uid://114b8l7asj1f" path="res://scenes/environment/houses/cabin_door_rotate.gd" id="5_cjqix"]
+[ext_resource type="PackedScene" uid="uid://dnhl2esfyf6cq" path="res://assets/models/environment/houses/small-house/cabin-window-large.glb" id="5_ivn3i"]
+[ext_resource type="PackedScene" uid="uid://7ktk8ey5oheu" path="res://assets/models/environment/houses/large_house/cabin-wall-roof.glb" id="6_aporo"]
+[ext_resource type="PackedScene" uid="uid://c3ugmymturr71" path="res://assets/models/environment/houses/large_house/cabin-wall.glb" id="7_nvbga"]
+[ext_resource type="PackedScene" uid="uid://ry87u7di76on" path="res://assets/models/environment/houses/small-house/wreath-decorated.glb" id="8_g4nwe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24nt1"]
+albedo_texture = ExtResource("2_cjqix")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56g2m"]
+size = Vector3(0.48937988, 0.7680664, 0.07434082)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cys6k"]
+size = Vector3(0.75860596, 1, 0.98773193)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cy21h"]
+albedo_texture = ExtResource("2_cjqix")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufoqh"]
+albedo_texture = ExtResource("2_cjqix")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(0.3677246, 0.68408203, 2.7331543)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkhco"]
+size = Vector3(1.2250977, 0.88623047, 0.43232423)
+
+[node name="small_house" type="Node3D" unique_id=1754504434]
+
+[node name="cabin-roof-snow-chimney2" parent="." unique_id=908613571 instance=ExtResource("1_vnpiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0.06192994, 2, -1.7072204)
+
+[node name="cabin-roof-snow-chimney" parent="cabin-roof-snow-chimney2" index="0" unique_id=413424726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.008283615, 0.010308027)
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="cabin-roof-snow2" parent="." unique_id=1655557875 instance=ExtResource("3_rmkyr")]
+transform = Transform3D(-1, 0, -3.019916e-07, 0, 1, 0, 1.509958e-07, 0, -2, -1, 2, -1.6852326)
+
+[node name="cabin-roof-snow" parent="cabin-roof-snow2" index="0" unique_id=1215198713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092074096, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="cabin-door-rotate2" parent="." unique_id=473071836 instance=ExtResource("4_crbp8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9675884, 0, 0.62027717)
+script = ExtResource("5_cjqix")
+
+[node name="cabin-door-rotate" parent="cabin-door-rotate2" index="0" unique_id=917536303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8296088, 0.9859036, -1.5827562)
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="door" parent="cabin-door-rotate2/cabin-door-rotate" index="0" unique_id=1467253061]
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin-door-rotate2/cabin-door-rotate/door" index="0" unique_id=1321228916]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin-door-rotate2/cabin-door-rotate/door/StaticBody3D" unique_id=2127523006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25531006, 0.4140241, 0.08831787)
+shape = SubResource("BoxShape3D_56g2m")
+
+[node name="Area3D" type="Area3D" parent="cabin-door-rotate2" unique_id=1629654632]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin-door-rotate2/Area3D" unique_id=513276989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8825218, 1.4159371, -1.1822711)
+shape = SubResource("BoxShape3D_cys6k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="cabin-door-rotate2" unique_id=1661882511]
+
+[node name="Label" type="Label" parent="cabin-door-rotate2/CanvasLayer" unique_id=2074846459]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -68.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cabin-door-rotate3" parent="." unique_id=278832034 instance=ExtResource("4_crbp8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.6930817, 0.008969247, -4.0091043)
+script = ExtResource("5_cjqix")
+
+[node name="cabin-door-rotate" parent="cabin-door-rotate3" index="0" unique_id=917536303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8296088, 0.9859036, -1.5827562)
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="door" parent="cabin-door-rotate3/cabin-door-rotate" index="0" unique_id=1467253061]
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cabin-door-rotate3/cabin-door-rotate/door" index="0" unique_id=78595967]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin-door-rotate3/cabin-door-rotate/door/StaticBody3D" unique_id=961934507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25531006, 0.4140241, 0.08831787)
+shape = SubResource("BoxShape3D_56g2m")
+
+[node name="Area3D" type="Area3D" parent="cabin-door-rotate3" unique_id=2007283593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cabin-door-rotate3/Area3D" unique_id=96402516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8825218, 1.4159371, -1.1822711)
+shape = SubResource("BoxShape3D_cys6k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="cabin-door-rotate3" unique_id=800333549]
+
+[node name="Label" type="Label" parent="cabin-door-rotate3/CanvasLayer" unique_id=1952179439]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cabin-window-large2" parent="." unique_id=1095251344 instance=ExtResource("5_ivn3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29615045, 1, 0.46643615)
+
+[node name="cabin-window-large" parent="cabin-window-large2" index="0" unique_id=717422142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8326076, -0.013960242, -1.405147)
+surface_material_override/0 = SubResource("StandardMaterial3D_24nt1")
+
+[node name="cabin-wall-roof2" parent="." unique_id=1584681035 instance=ExtResource("6_aporo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1214263, 1.9862525, -0.93730617)
+
+[node name="cabin-wall-roof" parent="cabin-wall-roof2" index="0" unique_id=1258471177]
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall-roof4" parent="." unique_id=1595799894 instance=ExtResource("6_aporo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1214263, 1.9862525, -3.4373062)
+
+[node name="cabin-wall-roof" parent="cabin-wall-roof4" index="0" unique_id=1258471177]
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall-roof3" parent="." unique_id=594485063 instance=ExtResource("6_aporo")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0994201, 1.9836476, 0.05008751)
+
+[node name="cabin-wall-roof" parent="cabin-wall-roof3" index="0" unique_id=1258471177]
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall-roof5" parent="." unique_id=1544269161 instance=ExtResource("6_aporo")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0994201, 1.9836476, -2.4499125)
+
+[node name="cabin-wall-roof" parent="cabin-wall-roof5" index="0" unique_id=1258471177]
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall2" parent="." unique_id=661263165 instance=ExtResource("7_nvbga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0710039, 0, -3.973341)
+
+[node name="cabin-wall" parent="cabin-wall2" index="0" unique_id=1367030129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06420159, 0.98765135, 0.5402825)
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall3" parent="." unique_id=1521082926 instance=ExtResource("7_nvbga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.5, -1.0710039, 0, -2.140274)
+
+[node name="cabin-wall" parent="cabin-wall3" index="0" unique_id=1367030129]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 1, 0.16666669)
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="cabin-wall4" parent="." unique_id=414838280 instance=ExtResource("7_nvbga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.5, 0.9289961, 0, -2.140274)
+
+[node name="cabin-wall" parent="cabin-wall4" index="0" unique_id=1367030129]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.3711392e-08, -1.1568307, 1, 0.16666669)
+surface_material_override/0 = SubResource("StandardMaterial3D_cy21h")
+
+[node name="wreath-decorated2" parent="." unique_id=260167573 instance=ExtResource("8_g4nwe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7213469, 2.051095, -0.24875933)
+
+[node name="wreath-decorated" parent="wreath-decorated2" index="0" unique_id=96730421]
+surface_material_override/0 = SubResource("StandardMaterial3D_ufoqh")
+
+[node name="Colisiones" type="StaticBody3D" parent="." unique_id=266106979]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Colisiones" unique_id=398262984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5825887, 1.4432638, -1.617224)
+shape = SubResource("BoxShape3D_b7otu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Colisiones" unique_id=1939835053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32331777, 1.4605978, -1.6561644)
+shape = SubResource("BoxShape3D_b7otu")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Colisiones" unique_id=754202006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0648202, 1.4718038, -0.3782656)
+shape = SubResource("BoxShape3D_wkhco")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Colisiones" unique_id=1400275066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0648202, 1.4718038, -3.0047157)
+shape = SubResource("BoxShape3D_wkhco")
+
+[connection signal="body_entered" from="cabin-door-rotate2/Area3D" to="cabin-door-rotate2" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="cabin-door-rotate2/Area3D" to="cabin-door-rotate2" method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="cabin-door-rotate3/Area3D" to="cabin-door-rotate3" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="cabin-door-rotate3/Area3D" to="cabin-door-rotate3" method="_on_area_3d_body_exited"]
+
+[editable path="cabin-roof-snow-chimney2"]
+[editable path="cabin-roof-snow2"]
+[editable path="cabin-door-rotate2"]
+[editable path="cabin-door-rotate3"]
+[editable path="cabin-window-large2"]
+[editable path="cabin-wall-roof2"]
+[editable path="cabin-wall-roof4"]
+[editable path="cabin-wall-roof3"]
+[editable path="cabin-wall-roof5"]
+[editable path="cabin-wall2"]
+[editable path="cabin-wall3"]
+[editable path="cabin-wall4"]
+[editable path="wreath-decorated2"]
