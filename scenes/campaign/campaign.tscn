@@ -117,6 +117,7 @@ autostart = true
 [node name="UI" type="CanvasLayer" parent="." unique_id=169379482]
 
 [node name="KillLabel" type="Label" parent="UI" unique_id=651814236]
+visible = false
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 200.0
@@ -163,6 +164,7 @@ text = "GAME OVER"
 horizontal_alignment = 1
 
 [node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=1022176726]
+visible = false
 layout_mode = 2
 text = "Kills: 0"
 horizontal_alignment = 1
