@@ -13,11 +13,38 @@ height = 1.8144531
 
 [node name="tree-decorated2" parent="." unique_id=1871625891 instance=ExtResource("1_l48wk")]
 
-[node name="tree-decorated" parent="tree-decorated2" index="0" unique_id=1093683318]
+[node name="tree-decorated" parent="tree-decorated2" index="0" unique_id=781349923]
 material_override = SubResource("StandardMaterial3D_bk7fi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1242659761]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.1365225, 0)
 shape = SubResource("CylinderShape3D_b7otu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=220241958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.097617, 0.08539295)
+light_color = Color(1, 0.21960784, 1, 1)
+light_energy = 3.0
+omni_range = 2.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1760218064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.097617, -0.092030466)
+light_color = Color(1, 0.21960784, 1, 1)
+light_energy = 3.0
+omni_range = 2.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1303523881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22757298, 0.86550426, 0.48140252)
+light_color = Color(1, 1, 0.2627451, 1)
+omni_range = 0.5
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=625178751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4185395, 0.78481495, 0.27819705)
+light_color = Color(1, 1, 0.2627451, 1)
+omni_range = 0.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=508865121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33708256, 1.4275796, 0.1889031)
+light_color = Color(1, 1, 0.2627451, 1)
+omni_range = 0.5
 
 [editable path="tree-decorated2"]
