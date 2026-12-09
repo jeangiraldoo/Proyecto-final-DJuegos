@@ -6,6 +6,9 @@ extends Node3D
 @export var enemies_per_wave := 3
 @export var break_time := 5.0
 
+const ROMAN_VALUES := [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+const ROMAN_SYMBOLS := ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
+
 var kills := 0
 var wave := 0
 var enemies_to_spawn := 0
@@ -31,8 +34,18 @@ func _ready() -> void:
 func start_next_wave() -> void:
 	wave += 1
 	enemies_to_spawn = base_enemy_count + enemies_per_wave * (wave - 1)
-	wave_label.text = "Wave %d" % wave
+	wave_label.text = to_roman(wave)
 	$SpawnTimer.start()
+
+
+func to_roman(number: int) -> String:
+	var result := ""
+	var remaining := number
+	for i in ROMAN_VALUES.size():
+		while remaining >= ROMAN_VALUES[i]:
+			result += ROMAN_SYMBOLS[i]
+			remaining -= ROMAN_VALUES[i]
+	return result
 
 
 func _on_spawn_timer_timeout() -> void:
