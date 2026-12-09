@@ -10,7 +10,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if visible:
 		resume()
-	elif not get_tree().paused:
+	elif get_tree().paused:
+		return
+	else:
 		open()
 	get_viewport().set_input_as_handled()
 

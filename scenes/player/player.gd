@@ -109,6 +109,16 @@ func equip_inventory_item(slot: int):
 	hold_item(inventory[slot], slot)
 
 
+func swap_slots(a: int, b: int) -> void:
+	var temp = inventory[a]
+	inventory[a] = inventory[b]
+	inventory[b] = temp
+	if curr_slot == a:
+		curr_slot = b
+	elif curr_slot == b:
+		curr_slot = a
+
+
 func equip_knife() -> void:
 	if curr_item != knife:
 		hold_item(knife, -1)

@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://d20rh0ec6yjhk" path="res://scenes/environment/environment_holiday/props/snowman/snowman_hat.tscn" id="48_o8kno"]
 [ext_resource type="PackedScene" uid="uid://b2i00sc6j5i6y" path="res://scenes/environment/environment_holiday/props/snow/snow_bunker.tscn" id="49_7ahn0"]
 [ext_resource type="PackedScene" uid="uid://dcc2ovh1o8muc" path="res://scenes/environment/environment_holiday/props/snowman/snowman.tscn" id="53_o8kno"]
+[ext_resource type="PackedScene" path="res://scenes/inventory/inventory_menu.tscn" id="20_inventory"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -199,6 +200,8 @@ text = "Restart"
 environment = SubResource("Environment_ktem7")
 
 [node name="PauseMenu" parent="." unique_id=383637677 instance=ExtResource("12_pause")]
+
+[node name="InventoryMenu" parent="." instance=ExtResource("20_inventory")]
 
 [node name="ShotgunPickup" parent="." unique_id=1989646041 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -4)
