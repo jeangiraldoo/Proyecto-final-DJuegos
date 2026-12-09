@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://n2xwiq4abh4p"
-path="res://.godot/imported/bench.glb-783d8eafc36f5d1ab4b48a591d005fd8.scn"
+uid="uid://cjfpsgwsi732a"
+path="res://.godot/imported/trash.glb-65d661bbd0850fe17dd40078cd2b3e2c.scn"
 
 [deps]
 
-source_file="res://assets/models/environment/environment_coaster/bench.glb"
-dest_files=["res://.godot/imported/bench.glb-783d8eafc36f5d1ab4b48a591d005fd8.scn"]
+source_file="res://assets/models/environment/environment_coaster/trash.glb"
+dest_files=["res://.godot/imported/trash.glb-65d661bbd0850fe17dd40078cd2b3e2c.scn"]
 
 [params]
 

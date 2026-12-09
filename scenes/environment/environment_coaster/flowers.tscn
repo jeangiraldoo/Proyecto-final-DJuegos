@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bf7bsmfveaalq"]
+
+[ext_resource type="PackedScene" uid="uid://bq6pqo7oaegqe" path="res://assets/models/environment/environment_coaster/flowers.glb" id="1_6lvw1"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_tatgn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4t1da"]
+albedo_texture = ExtResource("2_tatgn")
+
+[node name="Flowers" type="Node3D" unique_id=209972280]
+
+[node name="flowers2" parent="." unique_id=594573775 instance=ExtResource("1_6lvw1")]
+
+[node name="flowers" parent="flowers2" index="0" unique_id=101369244]
+surface_material_override/0 = SubResource("StandardMaterial3D_4t1da")
+
+[editable path="flowers2"]

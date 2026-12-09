@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://738gvrahqrqx"]
+
+[ext_resource type="PackedScene" uid="uid://dyeha7d82rg5v" path="res://assets/models/environment/environment_coaster/coaster-wood-track.glb" id="1_5vxy1"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_c7yn8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qriw3"]
+albedo_texture = ExtResource("2_c7yn8")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(0.3815918, 0.27252197, 1)
+
+[node name="Wood" type="StaticBody3D" unique_id=143239826]
+
+[node name="coaster-wood-track2" parent="." unique_id=556149126 instance=ExtResource("1_5vxy1")]
+
+[node name="coaster-wood-track" parent="coaster-wood-track2" index="0" unique_id=621119271]
+surface_material_override/0 = SubResource("StandardMaterial3D_qriw3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=8327896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33216918, 0.1409607, 0)
+shape = SubResource("BoxShape3D_b7otu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1748409511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3312015, 0.1409607, 0)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="coaster-wood-track2"]
