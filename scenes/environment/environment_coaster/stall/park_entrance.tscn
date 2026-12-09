@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d0a5qaqd6os7h"]
+
+[ext_resource type="PackedScene" uid="uid://ct0rda6du7hwg" path="res://assets/models/environment/environment_coaster/stall/park-entrance.glb" id="1_4wkn0"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_csqmi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5ywb"]
+albedo_texture = ExtResource("2_csqmi")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(1.03125, 1, 1.03125)
+
+[node name="ParkEntrance" type="StaticBody3D" unique_id=1135973462]
+
+[node name="park-entrance2" parent="." unique_id=1336507227 instance=ExtResource("1_4wkn0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009159088, 1.1920929e-07, -0.58659434)
+
+[node name="park-entrance" parent="park-entrance2" index="0" unique_id=534562947]
+surface_material_override/0 = SubResource("StandardMaterial3D_q5ywb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2045963708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0287805, 0.37407774, -0.5963862)
+shape = SubResource("BoxShape3D_b7otu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=426589586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9964424, 0.37407774, -0.5963862)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="park-entrance2"]

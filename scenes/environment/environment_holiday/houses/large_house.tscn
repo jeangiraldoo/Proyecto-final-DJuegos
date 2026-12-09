@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://tus8cviov4gs" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-wall-roof-center.glb" id="10_2up0w"]
 [ext_resource type="PackedScene" uid="uid://cuofkxo8gus6f" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-overhang-door-rotate.glb" id="11_odb8v"]
 [ext_resource type="Script" uid="uid://b3lldvgobm8eu" path="res://scenes/environment/environment_holiday/houses/cabin_overhang_door_rotate.gd" id="12_8268y"]
-[ext_resource type="PackedScene" uid="uid://co2w886x0y8h3" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-wall-low.glb" id="12_r3con"]
 [ext_resource type="PackedScene" uid="uid://c3ugmymturr71" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-wall.glb" id="13_8268y"]
 [ext_resource type="PackedScene" uid="uid://6e5bx8prcfoe" path="res://assets/models/environment/environment_holiday/houses/large_house/lantern-hanging.glb" id="14_yey8c"]
 
@@ -61,9 +60,6 @@ size = Vector3(0.1274414, 0.8771057, 0.49236298)
 [sub_resource type="BoxShape3D" id="BoxShape3D_cys6k"]
 size = Vector3(0.82958984, 1, 0.87597656)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tic72"]
-albedo_texture = ExtResource("2_7xuyc")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1yum"]
 albedo_texture = ExtResource("2_7xuyc")
 
@@ -82,108 +78,111 @@ size = Vector3(1.2064819, 0.81396484, 0.33255005)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wkhco"]
 size = Vector3(0.3046875, 0.81347656, 3.9193115)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebqku"]
+size = Vector3(2.9819336, 1, 0.3218994)
+
 [node name="large_house" type="Node3D" unique_id=420768026]
 
 [node name="cabin-roof-point2" parent="." unique_id=87676517 instance=ExtResource("1_rj6oy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3, -1.2164785, 2.9821582, -1.2300423)
 
-[node name="cabin-roof-point" parent="cabin-roof-point2" index="0" unique_id=267906921]
+[node name="cabin-roof-point" parent="cabin-roof-point2" index="0" unique_id=478789428]
 material_override = SubResource("StandardMaterial3D_n6w5b")
 
 [node name="cabin-window-a2" parent="." unique_id=1088876983 instance=ExtResource("3_3fxvc")]
 
-[node name="cabin-window-a" parent="cabin-window-a2" index="0" unique_id=978676311]
+[node name="cabin-window-a" parent="cabin-window-a2" index="0" unique_id=22068447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2292044, 0.9841331, 0.1591807)
 material_override = SubResource("StandardMaterial3D_5200i")
 
 [node name="cabin-window-b2" parent="." unique_id=2084430769 instance=ExtResource("4_nftvt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.87731373)
 
-[node name="cabin-window-b" parent="cabin-window-b2" index="0" unique_id=302903943]
+[node name="cabin-window-b" parent="cabin-window-b2" index="0" unique_id=377931104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22628415, 0.98498523, -0.713915)
 material_override = SubResource("StandardMaterial3D_vcw1r")
 
 [node name="cabin-window-c2" parent="." unique_id=1339550850 instance=ExtResource("5_odb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1429969, 0, 0)
 
-[node name="cabin-window-c" parent="cabin-window-c2" index="0" unique_id=692366624]
+[node name="cabin-window-c" parent="cabin-window-c2" index="0" unique_id=2098336477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3480613, 1.9944572, 0.0719282)
 material_override = SubResource("StandardMaterial3D_kkwgc")
 
 [node name="cabin-window-c3" parent="." unique_id=1732474769 instance=ExtResource("5_odb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1429969, 0, -3.8121521)
 
-[node name="cabin-window-c" parent="cabin-window-c3" index="0" unique_id=692366624]
+[node name="cabin-window-c" parent="cabin-window-c3" index="0" unique_id=2098336477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3480613, 1.9944572, 0.0719282)
 material_override = SubResource("StandardMaterial3D_kkwgc")
 
 [node name="cabin-roof-right" parent="." unique_id=1807314765 instance=ExtResource("6_r3con")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3, -0.59274733, 0, -1.3455279)
 
-[node name="cabin-roof" parent="cabin-roof-right" index="0" unique_id=104465219]
+[node name="cabin-roof" parent="cabin-roof-right" index="0" unique_id=18596511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49022096, 1.8809552, 0)
 material_override = SubResource("StandardMaterial3D_a712a")
 
 [node name="cabin-roof-dormer2" parent="." unique_id=733634995 instance=ExtResource("7_8268y")]
 transform = Transform3D(-0.06333619, 0, 0.9979923, 0, 1, 0, -0.9979923, 0, -0.06333619, 0, 3.0286026, 0)
 
-[node name="cabin-roof-dormer" parent="cabin-roof-dormer2" index="0" unique_id=926992537]
+[node name="cabin-roof-dormer" parent="cabin-roof-dormer2" index="0" unique_id=1041072862]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 1.0913445, -1, 0.06926066)
 material_override = SubResource("StandardMaterial3D_8t0pi")
 
 [node name="cabin-doorway-center2" parent="." unique_id=1598740659 instance=ExtResource("8_yey8c")]
 transform = Transform3D(-1.7921668e-07, 0, -1, 0, 1, 0, 4.1, 0, -4.371139e-08, -0.7401717, 3.478532, -1.3141673)
 
-[node name="cabin-doorway-center" parent="cabin-doorway-center2" index="0" unique_id=347270341]
+[node name="cabin-doorway-center" parent="cabin-doorway-center2" index="0" unique_id=387551001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02995862, -0.04956436, -0.02414614)
 material_override = SubResource("StandardMaterial3D_tf57d")
 
 [node name="cabin-wall-roof-right" parent="." unique_id=1584681035 instance=ExtResource("9_ltxcl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7094367, 0)
 
-[node name="cabin-wall-roof" parent="cabin-wall-roof-right" index="0" unique_id=1258471177]
+[node name="cabin-wall-roof" parent="cabin-wall-roof-right" index="0" unique_id=639154742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20666784, 0.27997148, 0.092091024)
 material_override = SubResource("StandardMaterial3D_yrd47")
 
 [node name="cabin-wall-roof-right2" parent="." unique_id=674428890 instance=ExtResource("9_ltxcl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7094367, -3.8397222)
 
-[node name="cabin-wall-roof" parent="cabin-wall-roof-right2" index="0" unique_id=1258471177]
+[node name="cabin-wall-roof" parent="cabin-wall-roof-right2" index="0" unique_id=639154742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20666784, 0.27997148, 0.092091024)
 material_override = SubResource("StandardMaterial3D_yrd47")
 
 [node name="cabin-wall-roof-center2" parent="." unique_id=1868282889 instance=ExtResource("10_2up0w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1085916, 2.798678, 0.46572876)
 
-[node name="cabin-wall-roof-center" parent="cabin-wall-roof-center2" index="0" unique_id=788149775]
+[node name="cabin-wall-roof-center" parent="cabin-wall-roof-center2" index="0" unique_id=199427114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10673928, 0.18063474, -0.38995332)
 material_override = SubResource("StandardMaterial3D_edpf8")
 
 [node name="cabin-wall-roof-center3" parent="." unique_id=802445492 instance=ExtResource("10_2up0w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1085916, 2.798678, -3.3232174)
 
-[node name="cabin-wall-roof-center" parent="cabin-wall-roof-center3" index="0" unique_id=788149775]
+[node name="cabin-wall-roof-center" parent="cabin-wall-roof-center3" index="0" unique_id=199427114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10673928, 0.18063474, -0.38995332)
 material_override = SubResource("StandardMaterial3D_edpf8")
 
 [node name="cabin-wall-roof-left" parent="." unique_id=2111183204 instance=ExtResource("9_ltxcl")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.578055, 1.4958678, 0.55721974)
 
-[node name="cabin-wall-roof" parent="cabin-wall-roof-left" index="0" unique_id=1258471177]
+[node name="cabin-wall-roof" parent="cabin-wall-roof-left" index="0" unique_id=639154742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3712597, 0.49732697, -0.48880625)
 material_override = SubResource("StandardMaterial3D_w1uel")
 
 [node name="cabin-wall-roof-left2" parent="." unique_id=351378497 instance=ExtResource("9_ltxcl")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.578055, 1.4958678, -3.2320178)
 
-[node name="cabin-wall-roof" parent="cabin-wall-roof-left2" index="0" unique_id=1258471177]
+[node name="cabin-wall-roof" parent="cabin-wall-roof-left2" index="0" unique_id=639154742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3712597, 0.49732697, -0.48880625)
 material_override = SubResource("StandardMaterial3D_w1uel")
 
 [node name="cabin-roof-left" parent="." unique_id=558886726 instance=ExtResource("6_r3con")]
 transform = Transform3D(-1, 0, -4.5298742e-07, 0, 1, 0, 1.509958e-07, 0, -3, -3.4337885, 1.4805768, -4.9611588)
 
-[node name="cabin-roof" parent="cabin-roof-left" index="0" unique_id=104465219]
+[node name="cabin-roof" parent="cabin-roof-left" index="0" unique_id=18596511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1171229, 0.4139769, -1.2251877)
 material_override = SubResource("StandardMaterial3D_bo4fe")
 
@@ -191,11 +190,11 @@ material_override = SubResource("StandardMaterial3D_bo4fe")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4999387, 0, 0)
 script = ExtResource("12_8268y")
 
-[node name="cabin-overhang-door-rotate" parent="cabin-overhang-door-rotate2" index="0" unique_id=953124704]
+[node name="cabin-overhang-door-rotate" parent="cabin-overhang-door-rotate2" index="0" unique_id=2014357016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27288556, 0.9868239, 0.14638662)
 material_override = SubResource("StandardMaterial3D_4huv6")
 
-[node name="door" parent="cabin-overhang-door-rotate2/cabin-overhang-door-rotate" index="0" unique_id=1913607693]
+[node name="door" parent="cabin-overhang-door-rotate2/cabin-overhang-door-rotate" index="0" unique_id=957627242]
 material_override = SubResource("StandardMaterial3D_6lke0")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="cabin-overhang-door-rotate2/cabin-overhang-door-rotate/door" index="0" unique_id=681559521]
@@ -225,37 +224,31 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 
-[node name="cabin-wall-low2" parent="." unique_id=1328713158 instance=ExtResource("12_r3con")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2731948, 0, 0)
-
-[node name="cabin-wall-low" parent="cabin-wall-low2" index="0" unique_id=1929802710]
-material_override = SubResource("StandardMaterial3D_tic72")
-
 [node name="cabin-wall-right" parent="." unique_id=661263165 instance=ExtResource("13_8268y")]
 transform = Transform3D(-1.7484555e-07, 0, 1, 0, 1, 0, -4, 0, -4.371139e-08, 1.1975696, 0.18351507, -1.7114707)
 
-[node name="cabin-wall" parent="cabin-wall-right" index="0" unique_id=1367030129]
+[node name="cabin-wall" parent="cabin-wall-right" index="0" unique_id=1875899813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12083864, 0.8047018, -1.535286)
 material_override = SubResource("StandardMaterial3D_r1yum")
 
 [node name="cabin-wall-left" parent="." unique_id=1730289162 instance=ExtResource("13_8268y")]
 transform = Transform3D(-1.7484555e-07, 0, 1, 0, 1, 0, -4, 0, -4.371139e-08, -4.933175, 0, -1.1566422)
 
-[node name="cabin-wall" parent="cabin-wall-left" index="0" unique_id=1367030129]
+[node name="cabin-wall" parent="cabin-wall-left" index="0" unique_id=1875899813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022744149, 0.9824139, 1.8172004)
 material_override = SubResource("StandardMaterial3D_fopth")
 
 [node name="cabin-wall2" parent="." unique_id=1575276115 instance=ExtResource("13_8268y")]
 transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, -1.2002991, 0.9978808, -3.6356957)
 
-[node name="cabin-wall" parent="cabin-wall2" index="0" unique_id=1367030129]
+[node name="cabin-wall" parent="cabin-wall2" index="0" unique_id=1875899813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.123143196)
 material_override = SubResource("StandardMaterial3D_b7otu")
 
 [node name="lantern-hanging2" parent="." unique_id=1620831131 instance=ExtResource("14_yey8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.215441, 3.5372214, 0.7011515)
 
-[node name="lantern-hanging" parent="lantern-hanging2" index="0" unique_id=665461582]
+[node name="lantern-hanging" parent="lantern-hanging2" index="0" unique_id=90045720]
 material_override = SubResource("StandardMaterial3D_h1643")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="lantern-hanging2" unique_id=968389234]
@@ -280,6 +273,10 @@ shape = SubResource("BoxShape3D_wkhco")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15899539, 1.4267914, -1.3861837)
 shape = SubResource("BoxShape3D_wkhco")
 
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=970484275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2171605, 1.4780723, -3.2591486)
+shape = SubResource("BoxShape3D_ebqku")
+
 [connection signal="body_entered" from="cabin-overhang-door-rotate2/Area3D" to="cabin-overhang-door-rotate2" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="cabin-overhang-door-rotate2/Area3D" to="cabin-overhang-door-rotate2" method="_on_area_3d_body_exited"]
 
@@ -299,7 +296,6 @@ shape = SubResource("BoxShape3D_wkhco")
 [editable path="cabin-wall-roof-left2"]
 [editable path="cabin-roof-left"]
 [editable path="cabin-overhang-door-rotate2"]
-[editable path="cabin-wall-low2"]
 [editable path="cabin-wall-right"]
 [editable path="cabin-wall-left"]
 [editable path="cabin-wall2"]

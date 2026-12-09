@@ -21,15 +21,34 @@
 [ext_resource type="PackedScene" uid="uid://dhome1lxll3g4" path="res://scenes/environment/environment_coaster/stall/stall_information.tscn" id="18_p8abn"]
 [ext_resource type="PackedScene" uid="uid://u72sb7ouef3v" path="res://scenes/environment/environment_coaster/stall/stall_toilets.tscn" id="19_s17dp"]
 [ext_resource type="PackedScene" uid="uid://c1dne3xux7pk1" path="res://scenes/environment/environment_coaster/trees/tree_large.tscn" id="20_37hlw"]
+[ext_resource type="PackedScene" uid="uid://d0a5qaqd6os7h" path="res://scenes/environment/environment_coaster/stall/park_entrance.tscn" id="20_rofvo"]
 [ext_resource type="PackedScene" uid="uid://brl54e43aml4p" path="res://scenes/environment/environment_coaster/trees/tree.tscn" id="21_6llfj"]
 [ext_resource type="PackedScene" uid="uid://c6prytudpa6ap" path="res://scenes/environment/environment_holiday/props/bench.tscn" id="22_m4h2d"]
 [ext_resource type="PackedScene" uid="uid://bf7bsmfveaalq" path="res://scenes/environment/environment_coaster/flowers.tscn" id="23_s17dp"]
 [ext_resource type="PackedScene" uid="uid://diwinqq6ai421" path="res://scenes/environment/environment_holiday/props/rocks/rocks_large.tscn" id="25_37hlw"]
 [ext_resource type="PackedScene" uid="uid://738gvrahqrqx" path="res://scenes/environment/environment_coaster/wood.tscn" id="26_0bhws"]
 [ext_resource type="PackedScene" uid="uid://bv60lhtyt6jy5" path="res://scenes/environment/environment_holiday/props/lights/guirnalda_luces_cascada.tscn" id="27_62atk"]
+[ext_resource type="PackedScene" uid="uid://dvhtrfobunyl" path="res://scenes/environment/environment_holiday/props/rocks/rocks_medium.tscn" id="27_gohbf"]
 [ext_resource type="PackedScene" uid="uid://d1x7j73bw8o11" path="res://scenes/environment/environment_holiday/props/lights/guirnalda_luces.tscn" id="28_gkmcc"]
+[ext_resource type="PackedScene" uid="uid://dxv6iyaklimxx" path="res://scenes/environment/environment_holiday/props/rocks/rocks_small.tscn" id="28_jucdw"]
 [ext_resource type="PackedScene" uid="uid://dkjmq1rmfwasa" path="res://scenes/environment/environment_coaster/trash.tscn" id="29_7nlll"]
 [ext_resource type="PackedScene" uid="uid://cdch2udeh3u27" path="res://scenes/environment/environment_holiday/trees/tree_snow_a.tscn" id="30_ii537"]
+[ext_resource type="PackedScene" uid="uid://b055eeyfeyqb5" path="res://scenes/environment/environment_holiday/trees/arbol_nevado_decorado.tscn" id="31_6g32y"]
+[ext_resource type="PackedScene" uid="uid://bk66d5db60qb" path="res://scenes/environment/environment_holiday/houses/large_house.tscn" id="32_tbnf8"]
+[ext_resource type="PackedScene" uid="uid://dc6eyeipn250m" path="res://scenes/environment/environment_holiday/houses/small_house.tscn" id="33_r1bmu"]
+[ext_resource type="PackedScene" uid="uid://rqxg856b6x3u" path="res://scenes/environment/environment_holiday/props/train.tscn" id="35_5nwjq"]
+[ext_resource type="PackedScene" uid="uid://bwwc8ydb744gl" path="res://scenes/environment/environment_holiday/trees/tree_snow_b.tscn" id="35_6miv3"]
+[ext_resource type="PackedScene" uid="uid://bk8qqkm0luk0t" path="res://scenes/environment/environment_holiday/props/presents/present_a_cube.tscn" id="36_g2upo"]
+[ext_resource type="PackedScene" uid="uid://dirh867f5g71i" path="res://scenes/environment/environment_holiday/trees/tree.tscn" id="36_yisfj"]
+[ext_resource type="PackedScene" uid="uid://cqttm2188oyrm" path="res://scenes/environment/environment_holiday/props/presents/present_a_rectangle.tscn" id="37_38d3o"]
+[ext_resource type="PackedScene" uid="uid://co0b5usmaxlfw" path="res://scenes/environment/environment_holiday/props/presents/present_b_round.tscn" id="38_i6fjx"]
+[ext_resource type="PackedScene" uid="uid://b8kn8btcaques" path="res://scenes/environment/environment_holiday/props/presents/present_b_rectangle.tscn" id="39_7dg2i"]
+[ext_resource type="PackedScene" uid="uid://3hk5hwja60uo" path="res://scenes/environment/environment_holiday/props/presents/present_a_round.tscn" id="40_08tbl"]
+[ext_resource type="PackedScene" uid="uid://bxc7kad7jlutl" path="res://scenes/environment/environment_holiday/props/snow/snow_flat.tscn" id="45_ftp6y"]
+[ext_resource type="PackedScene" uid="uid://dc82uty6okqow" path="res://scenes/environment/environment_holiday/props/snow/snow_flat_large.tscn" id="46_pd34m"]
+[ext_resource type="PackedScene" uid="uid://b2dtfufynhic3" path="res://scenes/environment/environment_holiday/props/snow/snow_pile.tscn" id="47_qjyke"]
+[ext_resource type="PackedScene" uid="uid://d20rh0ec6yjhk" path="res://scenes/environment/environment_holiday/props/snowman/snowman_hat.tscn" id="48_o8kno"]
+[ext_resource type="PackedScene" uid="uid://b2i00sc6j5i6y" path="res://scenes/environment/environment_holiday/props/snow/snow_bunker.tscn" id="49_7ahn0"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -201,6 +220,12 @@ transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -2
 [node name="StallToilets" parent="Stall" unique_id=848510837 instance=ExtResource("19_s17dp")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -2.4990945, -0.1, 13.34761)
 
+[node name="ParkEntrance" parent="Stall" unique_id=1135973462 instance=ExtResource("20_rofvo")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -11.320261, -0.1, 29.921017)
+
+[node name="ParkEntrance2" parent="Stall" unique_id=1115434654 instance=ExtResource("20_rofvo")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 26.486847, -0.1, -10.256578)
+
 [node name="Tree" type="Node3D" parent="." unique_id=1084751614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5063915, 0, 3.648058)
 
@@ -354,8 +379,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.864875, 0, -2.2039104)
 
 [node name="Rocks" type="Node3D" parent="." unique_id=238402277]
 
-[node name="rocks_large" parent="Rocks" unique_id=1631425063 instance=ExtResource("25_37hlw")]
+[node name="rocks_large3" parent="Rocks" unique_id=1631425063 instance=ExtResource("25_37hlw")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -32.99743, 0, -40.867523)
+
+[node name="rocks_large4" parent="Rocks" unique_id=838054363 instance=ExtResource("25_37hlw")]
+transform = Transform3D(2.059215, 0, 3.4292321, 0, 4, 0, -3.4292321, 0, 2.059215, -32.394646, 0, -15.059144)
+
+[node name="rocks_large" parent="Rocks" unique_id=668790943 instance=ExtResource("25_37hlw")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 19.417593, 0, 21.591038)
+
+[node name="rocks_large2" parent="Rocks" unique_id=1766849979 instance=ExtResource("25_37hlw")]
+transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 28.54585, 0, 30.617958)
+
+[node name="rocks_medium" parent="Rocks" unique_id=1760645485 instance=ExtResource("27_gohbf")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.497246, 0, -47.658184)
+
+[node name="rocks-small" parent="Rocks" unique_id=1893629891 instance=ExtResource("28_jucdw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0683365, 0, -34.076042)
 
 [node name="Collision" type="Node3D" parent="." unique_id=1734445027]
 
@@ -410,6 +450,18 @@ transform = Transform3D(3.489254, 0.15086663, -4.878764, -3.012303e-08, 5.997133
 [node name="GuirnaldaLuces6" parent="Guirnaldas" unique_id=1921085492 instance=ExtResource("28_gkmcc")]
 transform = Transform3D(4.8293543, 0.11004995, -3.5588243, -2.2963931e-08, 5.9971337, 0.18545008, 3.560525, -0.14926736, 4.827047, -30.64555, 0.85204077, -11.753983)
 
+[node name="GuirnaldaLuces9" parent="Guirnaldas" unique_id=2095791406 instance=ExtResource("27_62atk")]
+transform = Transform3D(0.74467117, 0, 1.0655819, 0, 1.3, 0, -1.0655819, 0, 0.74467117, -33.476517, 0.89956355, -23.033627)
+
+[node name="GuirnaldaLuces11" parent="Guirnaldas" unique_id=1762874909 instance=ExtResource("27_62atk")]
+transform = Transform3D(0.46393016, 0, 1.2144005, 0, 1.3, 0, -1.2144005, 0, 0.46393016, -35.071095, 0.8460841, -23.797321)
+
+[node name="GuirnaldaLuces12" parent="Guirnaldas" unique_id=2129554140 instance=ExtResource("27_62atk")]
+transform = Transform3D(0.46393016, 0, 1.2144005, 0, 1.3, 0, -1.2144005, 0, 0.46393016, -35.40705, -0.41335845, -23.858955)
+
+[node name="GuirnaldaLuces10" parent="Guirnaldas" unique_id=1572131912 instance=ExtResource("27_62atk")]
+transform = Transform3D(0.56819296, 0, 1.1692548, 0, 1.3, 0, -1.1692548, 0, 0.56819296, -33.21366, -0.39848328, -22.9211)
+
 [node name="Trash" type="Node3D" parent="." unique_id=126734940]
 
 [node name="Trash2" parent="Trash" unique_id=1058426711 instance=ExtResource("29_7nlll")]
@@ -422,6 +474,9 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 15.239334, -2.3841858e-07, -3
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.0942283, -2.3841858e-07, -3.6603522)
 
 [node name="Trees" type="Node3D" parent="." unique_id=946654224]
+
+[node name="ArbolNevadoDecorado" parent="Trees" unique_id=2081754269 instance=ExtResource("31_6g32y")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -21.227829, 0.12101889, -27.690006)
 
 [node name="TreeSnowA" type="Node3D" parent="Trees" unique_id=168814536]
 
@@ -442,6 +497,87 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -14.590438, -2.3841858e-07, -
 
 [node name="tree-snow-a5" parent="Trees/TreeSnowA" unique_id=1525471059 instance=ExtResource("30_ii537")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -21.535027, -2.3841858e-07, -17.542587)
+
+[node name="tree-snow-a7" parent="Trees/TreeSnowA" unique_id=1247039151 instance=ExtResource("30_ii537")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -13.055149, -2.3841858e-07, -34.964725)
+
+[node name="TreeSnowB" type="Node3D" parent="Trees" unique_id=1872745972]
+
+[node name="tree-snow-b" parent="Trees/TreeSnowB" unique_id=399350357 instance=ExtResource("35_6miv3")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -12.126531, 0, -41.066044)
+
+[node name="Tree" type="Node3D" parent="Trees" unique_id=473986576]
+
+[node name="tree" parent="Trees/Tree" unique_id=2140048246 instance=ExtResource("36_yisfj")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -33.11622, 0, -30.169716)
+
+[node name="tree2" parent="Trees/Tree" unique_id=1803602448 instance=ExtResource("36_yisfj")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -41.866783, 4.7683716e-07, -32.890877)
+
+[node name="Houses" type="Node3D" parent="." unique_id=811107287]
+
+[node name="large_house" parent="Houses" unique_id=420768026 instance=ExtResource("32_tbnf8")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -18.64979, -3.0816283, -39.30907)
+
+[node name="small_house" parent="Houses" unique_id=1754504434 instance=ExtResource("33_r1bmu")]
+transform = Transform3D(-0.8195867, 0, 2.8858755, 0, 3.0000005, 0, -2.8858755, 0, -0.8195867, -30.347597, -3.0301092, -27.36486)
+
+[node name="Train" type="Node3D" parent="." unique_id=955574315]
+
+[node name="train" parent="Train" unique_id=1383461503 instance=ExtResource("35_5nwjq")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, -21.443031, 0.23461014, -27.484848)
+
+[node name="Presents" type="Node3D" parent="." unique_id=1522623526]
+
+[node name="present-a-cube" parent="Presents" unique_id=1022144829 instance=ExtResource("36_g2upo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.290306, 0, -24.377907)
+
+[node name="present-a-rectangle" parent="Presents" unique_id=756192098 instance=ExtResource("37_38d3o")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -18.468834, 0, -28.954744)
+
+[node name="present_b_round" parent="Presents" unique_id=1528462644 instance=ExtResource("38_i6fjx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -18.84618, -2.3841858e-07, -27.2548)
+
+[node name="present_b_rectangle" parent="Presents" unique_id=1110778894 instance=ExtResource("39_7dg2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.931871, 0, -26.835278)
+
+[node name="present_a_round" parent="Presents" unique_id=1701255332 instance=ExtResource("40_08tbl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.478954, 0, -30.082054)
+
+[node name="Snow" type="Node3D" parent="." unique_id=627858654]
+
+[node name="snow_flat" parent="Snow" unique_id=1333251810 instance=ExtResource("45_ftp6y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1313, -0.01128149, -33.712105)
+
+[node name="snow_flat_large" parent="Snow" unique_id=59340081 instance=ExtResource("46_pd34m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.59159, 0, -22.670053)
+
+[node name="snow_flat_large3" parent="Snow" unique_id=1640217523 instance=ExtResource("46_pd34m")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -41.0564, 0, -33.091732)
+
+[node name="snow_flat_large2" parent="Snow" unique_id=1341798441 instance=ExtResource("46_pd34m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.400337, 0, -23.958076)
+
+[node name="snow_pile" parent="Snow" unique_id=1422960984 instance=ExtResource("47_qjyke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.234154, 0.08970654, -22.22124)
+
+[node name="snow_pile2" parent="Snow" unique_id=1917143210 instance=ExtResource("47_qjyke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.678547, 0.08970654, -23.425236)
+
+[node name="snow_pile4" parent="Snow" unique_id=1401224306 instance=ExtResource("47_qjyke")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -33.377, 0.08970654, -28.942451)
+
+[node name="snow_pile3" parent="Snow" unique_id=1841545768 instance=ExtResource("47_qjyke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.897488, 0.08970654, -23.425236)
+
+[node name="snowman_hat" parent="Snow" unique_id=1634178756 instance=ExtResource("48_o8kno")]
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -25.14479, 0.07994068, -23.027657)
+
+[node name="snow_bunker" parent="Snow" unique_id=2103173947 instance=ExtResource("49_7ahn0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.754684, 0, -27.628645)
+
+[node name="snow_bunker2" parent="Snow" unique_id=655028893 instance=ExtResource("49_7ahn0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.754684, 0, -27.015802)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

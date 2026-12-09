@@ -14,11 +14,21 @@ radius = 0.6
 [node name="tree-decorated-snow2" parent="." unique_id=1869735816 instance=ExtResource("1_4v1j0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035915732, -0.12101889, 0)
 
-[node name="tree-decorated-snow" parent="tree-decorated-snow2" index="0" unique_id=1535575240]
+[node name="tree-decorated-snow" parent="tree-decorated-snow2" index="0" unique_id=888330368]
 material_override = SubResource("StandardMaterial3D_6yvoo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1371529874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034534097, 1.2719282, 0)
 shape = SubResource("CylinderShape3D_b7otu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1258461402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0064652, 0.10017878)
+light_color = Color(0.976855, 0.8471313, 0.18673885, 1)
+omni_range = 4.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1990318100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0064652, -0.10587436)
+light_color = Color(0.976855, 0.8471313, 0.18673885, 1)
+omni_range = 4.0
 
 [editable path="tree-decorated-snow2"]
