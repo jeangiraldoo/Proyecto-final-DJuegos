@@ -69,6 +69,20 @@ size = Vector2(100, 100)
 [sub_resource type="BoxShape3D" id="BoxShape_ground"]
 size = Vector3(100, 1, 100)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b7otu"]
+emission_shape = 3
+emission_box_extents = Vector3(45, 1, 45)
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 12.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_56g2m"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_wkhco"]
+material = SubResource("StandardMaterial3D_56g2m")
+size = Vector2(0.08, 0.08)
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w1vby"]
 panorama = ExtResource("4_l3cfh")
 energy_multiplier = 0.1
@@ -125,6 +139,14 @@ transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.766
 
 [node name="Player" parent="." unique_id=1388267340 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Player" unique_id=545819893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+amount = 2500
+lifetime = 6.0
+visibility_aabb = AABB(-50, -25, -50, 100, 35, 100)
+process_material = SubResource("ParticleProcessMaterial_b7otu")
+draw_pass_1 = SubResource("QuadMesh_wkhco")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=88076877]
 wait_time = 2.0
@@ -298,7 +320,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4)
 weapon = ExtResource("7_pistol")
 
 [node name="RiflePickup" parent="." unique_id=1746748313 instance=ExtResource("5_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -6.825705)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.15263566, -6.825705)
 weapon = ExtResource("11_raeie")
 
 [node name="HerbPickup" parent="." unique_id=816199133 instance=ExtResource("8_herb_pickup")]
@@ -523,6 +545,9 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.497246, 0, -47.658184)
 [node name="rocks-small" parent="Rocks" unique_id=1893629891 instance=ExtResource("28_jucdw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0683365, 0, -34.076042)
 
+[node name="rocks_large5" parent="Rocks" unique_id=1766069163 instance=ExtResource("25_37hlw")]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 32.734764, 0, -30.72603)
+
 [node name="Collision" type="Node3D" parent="." unique_id=1734445027]
 
 [node name="collision_rock_large" type="StaticBody3D" parent="Collision" unique_id=831816470]
@@ -635,6 +660,12 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -4.0696554, -2.3841858e-07, -
 [node name="tree-snow-a6" parent="Trees/TreeSnowA" unique_id=397044981 instance=ExtResource("30_ii537")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -9.435838, -2.3841858e-07, -26.226114)
 
+[node name="tree-snow-a9" parent="Trees/TreeSnowA" unique_id=627351441 instance=ExtResource("30_ii537")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -2.6281962, -2.3841858e-07, -33.382236)
+
+[node name="tree-snow-a10" parent="Trees/TreeSnowA" unique_id=445234431 instance=ExtResource("30_ii537")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 15.727473, -2.3841858e-07, -34.100334)
+
 [node name="tree-snow-a2" parent="Trees/TreeSnowA" unique_id=73321680 instance=ExtResource("30_ii537")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -8.246073, -2.3841858e-07, -7.0379314)
 
@@ -693,6 +724,9 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -18.64979, -3.0816283, -39.30
 
 [node name="small_house" parent="Houses" unique_id=1754504434 instance=ExtResource("33_r1bmu")]
 transform = Transform3D(-0.8195867, 0, 2.8858755, 0, 3.0000005, 0, -2.8858755, 0, -0.8195867, -30.347597, -3.0301092, -27.36486)
+
+[node name="small_house2" parent="Houses" unique_id=2048633770 instance=ExtResource("33_r1bmu")]
+transform = Transform3D(2.9981265, 0, -0.10602099, 0, 3.0000005, 0, 0.10602099, 0, 2.9981265, 9.4079275, -3.0301092, -27.36486)
 
 [node name="Train" type="Node3D" parent="." unique_id=955574315]
 

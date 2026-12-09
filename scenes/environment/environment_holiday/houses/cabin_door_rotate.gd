@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var puerta: MeshInstance3D = $"cabin-door-rotate/door"
 @onready var mensaje: Label = $CanvasLayer/Label
+@onready var sonido_puerta: AudioStreamPlayer3D = find_child("AudioStreamPlayer3D*", true, false)
 
 var jugador_cerca: bool = false
 var esta_abierta: bool = false
@@ -18,6 +19,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func alternar_puerta() -> void:
 	esta_abierta = not esta_abierta
 	actualizar_texto()
+	if sonido_puerta:
+		sonido_puerta.pitch_scale = 1.0 if esta_abierta else 0.88
+		sonido_puerta.play()
 	var angulo_objetivo: float = 90.0 if esta_abierta else 0.0
 	var tween := create_tween()
 	tween.tween_property(puerta, "rotation_degrees:y", angulo_objetivo, 0.3)

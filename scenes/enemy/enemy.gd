@@ -8,6 +8,8 @@ signal died
 @export var contact_damage := 10
 @export var attack_range := 1.0
 @export var attack_cooldown := 1.0
+@export var min_groan_delay := 4.5
+@export var max_groan_delay := 10.0
 @export var weapon_pool: Array[Resource]
 @export var ammo_pool: Array[Resource]
 @export var item_pool: Array[Resource]
@@ -21,20 +23,32 @@ const WEAPON_PICKUP := preload("res://scenes/pickups/weapon_pickup.tscn")
 const HERB_PICKUP := preload("res://scenes/pickups/herb_pickup.tscn")
 const AMMO_PICKUP := preload("res://scenes/pickups/ammo_pickup.tscn")
 
+@onready var anim_player: AnimationPlayer = find_child("AnimationPlayer", true, false) as AnimationPlayer
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var groan_audio: AudioStreamPlayer3D = find_child("AudioStreamPlayer3D*", true, false) as AudioStreamPlayer3D
+
 var health: int
 var player: Player
 var attack_timer := 0.0
+var groan_timer := 0.0
+var health_bar_bg: MeshInstance3D
 var health_bar: MeshInstance3D
 var inventory: Array[Resource] = []
 var ammo_inventory: Array[Resource] = []
 var dead := false
+var is_attacking := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
 
 func _ready() -> void:
 	health = max_health
 	player = get_tree().get_first_node_in_group("player") as Player
+	# Desfase inicial aleatorio para que ninguna instancia empiece a sonar al mismo tiempo
+	groan_timer = randf_range(0.5, max_groan_delay)
 	_create_health_bar()
 	_roll_inventory()
+	if anim_player:
+		anim_player.animation_finished.connect(_on_animation_finished)
 
 
 func _roll_inventory() -> void:
@@ -47,28 +61,72 @@ func _roll_inventory() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
+
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
 	attack_timer -= delta
+	_process_groan(delta)
 
 	if player:
 		var to_player := player.global_position - global_position
 		to_player.y = 0.0
-		if to_player.length() > 0.1:
+		var distance := to_player.length()
+
+		if distance > 0.1:
 			var direction := to_player.normalized()
-			velocity.x = direction.x * speed
-			velocity.z = direction.z * speed
 			look_at(global_position + direction, Vector3.UP)
+
+			if is_attacking:
+				velocity.x = 0.0
+				velocity.z = 0.0
+			else:
+				velocity.x = direction.x * speed
+				velocity.z = direction.z * speed
+				_play_anim("Walk")
 		else:
 			velocity.x = 0.0
 			velocity.z = 0.0
+			if not is_attacking:
+				_play_anim("Idle")
 
-		if to_player.length() <= attack_range and attack_timer <= 0.0:
+		if distance <= attack_range and attack_timer <= 0.0 and not is_attacking:
+			is_attacking = true
+			velocity.x = 0.0
+			velocity.z = 0.0
+			_play_anim("Attack", true)
 			player.take_damage(contact_damage)
 			attack_timer = attack_cooldown
 
 	move_and_slide()
+
+
+func _process_groan(delta: float) -> void:
+	if not groan_audio or groan_audio.playing:
+		return
+
+	groan_timer -= delta
+	if groan_timer <= 0.0:
+		if player and global_position.distance_to(player.global_position) <= 22.0:
+			groan_audio.pitch_scale = randf_range(0.85, 1.15)
+			groan_audio.play()
+		groan_timer = randf_range(min_groan_delay, max_groan_delay)
+
+
+func _play_anim(anim_name: String, force_restart: bool = false) -> void:
+	if not anim_player or not anim_player.has_animation(anim_name):
+		return
+	if force_restart or anim_player.current_animation != anim_name:
+		anim_player.play(anim_name)
+
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if anim_name == &"Attack":
+		is_attacking = false
+	elif anim_name == &"Death":
+		queue_free()
 
 
 func take_damage(amount: int) -> void:
@@ -78,9 +136,26 @@ func take_damage(amount: int) -> void:
 	_update_health_bar()
 	if health == 0:
 		dead = true
+		is_attacking = false
+		velocity = Vector3.ZERO
+		if collision_shape:
+			collision_shape.set_deferred("disabled", true)
+		if health_bar_bg:
+			health_bar_bg.visible = false
+		if health_bar:
+			health_bar.visible = false
+		if groan_audio:
+			groan_audio.pitch_scale = randf_range(0.72, 0.82)
+			groan_audio.play()
 		died.emit()
 		_drop_inventory()
-		queue_free()
+		if anim_player and anim_player.has_animation("Death"):
+			anim_player.play("Death")
+			await get_tree().create_timer(3.5).timeout
+			if is_instance_valid(self):
+				queue_free()
+		else:
+			queue_free()
 
 
 func _drop_inventory() -> void:
@@ -108,12 +183,12 @@ func _place_on_ground(pickup: Node3D) -> void:
 
 
 func _create_health_bar() -> void:
-	var background := _make_bar_quad(Color(0.4, 0.4, 0.4), 0)
-	background.position = Vector3(0.0, 1.5, 0.0)
-	add_child(background)
+	health_bar_bg = _make_bar_quad(Color(0.4, 0.4, 0.4), 0)
+	health_bar_bg.position = Vector3(0.0, 2.1, 0.0)
+	add_child(health_bar_bg)
 
 	health_bar = _make_bar_quad(Color(0.2, 0.9, 0.2), 1)
-	health_bar.position = background.position
+	health_bar.position = health_bar_bg.position
 	add_child(health_bar)
 
 
