@@ -6,6 +6,7 @@ const SPREAD := 0.08
 var weapon_data: Weapon
 
 func shoot(camera: Camera3D, player: CharacterBody3D) -> void:
+	$ShotSound.play()
 	var from := camera.global_position
 	var forward := -camera.global_basis.z
 	var damage := weapon_data.damage / PELLETS
