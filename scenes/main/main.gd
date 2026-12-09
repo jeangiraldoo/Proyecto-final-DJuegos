@@ -13,10 +13,16 @@ var kills := 0
 var wave := 0
 var enemies_to_spawn := 0
 var enemies_alive := 0
+var time_survived := 0.0
 
 @onready var player: Player = $Player
-@onready var kill_label: Label = $UI/KillLabel
 @onready var wave_label: Label = $UI/WaveLabel
+@onready var scoreboard: CanvasLayer = $ScoreboardLayer
+@onready var score_wave: Label = $ScoreboardLayer/Panel/VBox/Grid/WaveValue
+@onready var score_kills: Label = $ScoreboardLayer/Panel/VBox/Grid/KillsValue
+@onready var score_shots: Label = $ScoreboardLayer/Panel/VBox/Grid/ShotsValue
+@onready var score_herbs: Label = $ScoreboardLayer/Panel/VBox/Grid/HerbsValue
+@onready var score_time: Label = $ScoreboardLayer/Panel/VBox/Grid/TimeValue
 @onready var health_bar: ProgressBar = $UI/HealthBar
 @onready var game_over: Control = $GameOverLayer/GameOver
 @onready var game_over_kills_label: Label = $GameOverLayer/GameOver/CenterContainer/VBoxContainer/KillsLabel
@@ -29,6 +35,22 @@ func _ready() -> void:
 	health_bar.max_value = player.max_health
 	health_bar.value = player.health
 	start_next_wave()
+
+
+func _process(delta: float) -> void:
+	time_survived += delta
+	scoreboard.visible = Input.is_action_pressed("scoreboard")
+	if scoreboard.visible:
+		update_scoreboard()
+
+
+func update_scoreboard() -> void:
+	var seconds := int(time_survived)
+	score_wave.text = str(wave)
+	score_kills.text = str(kills)
+	score_shots.text = str(player.shots_fired)
+	score_herbs.text = str(player.herbs_used)
+	score_time.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]
 
 
 func start_next_wave() -> void:
@@ -65,7 +87,6 @@ func _on_spawn_timer_timeout() -> void:
 
 func _on_enemy_died() -> void:
 	kills += 1
-	kill_label.text = "Kills: %d" % kills
 	enemies_alive -= 1
 	if enemies_alive == 0 and enemies_to_spawn == 0:
 		$WaveTimer.start(break_time)
@@ -83,6 +104,7 @@ func _on_player_health_changed(current: int, maximum: int) -> void:
 func _on_player_died() -> void:
 	$SpawnTimer.stop()
 	$WaveTimer.stop()
+	scoreboard.hide()
 	game_over_kills_label.text = "Kills: %d" % kills
 	game_over.show()
 	restart_button.grab_focus()

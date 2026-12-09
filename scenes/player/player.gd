@@ -14,6 +14,8 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var fire_cooldown := 0.0
 var health: int
 var dead := false
+var shots_fired := 0
+var herbs_used := 0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -127,6 +129,7 @@ func heal(amount: int) -> void:
 
 
 func use_herb() -> void:
+	herbs_used += 1
 	heal(curr_item.heal_amount)
 	inventory[curr_slot] = null
 	camera.remove_child(held_object)
@@ -196,6 +199,7 @@ func use_weapon() -> void:
 
 	fire_cooldown = fire_rate
 	if not weapon.melee:
+		shots_fired += 1
 		weapon.ammo -= 1
 		update_ammo_label()
 	held_object.shoot(camera, $".")
