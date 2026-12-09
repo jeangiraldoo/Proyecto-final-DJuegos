@@ -126,6 +126,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Player" unique_id=545819893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+emitting = false
 amount = 2500
 lifetime = 6.0
 visibility_aabb = AABB(-50, -25, -50, 100, 35, 100)
