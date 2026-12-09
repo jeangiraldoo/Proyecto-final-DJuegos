@@ -57,6 +57,8 @@ func start_next_wave() -> void:
 	wave += 1
 	enemies_to_spawn = base_enemy_count + enemies_per_wave * (wave - 1)
 	wave_label.text = to_roman(wave)
+	if wave > 1:
+		$WaveSound.play()
 	$SpawnTimer.start()
 
 

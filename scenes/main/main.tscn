@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://bk66d5db60qb" path="res://scenes/environment/environment_holiday/houses/large_house.tscn" id="32_tbnf8"]
 [ext_resource type="PackedScene" uid="uid://dln1a3tj0g3t" path="res://scenes/environment/environment_holiday/props/lights/guirnalda_luces_unicolor_green.tscn" id="33_pd34m"]
 [ext_resource type="PackedScene" uid="uid://dc6eyeipn250m" path="res://scenes/environment/environment_holiday/houses/small_house.tscn" id="33_r1bmu"]
+[ext_resource type="AudioStream" path="res://assets/audio/wave_start.wav" id="34_wave_sound"]
 [ext_resource type="PackedScene" uid="uid://rqxg856b6x3u" path="res://scenes/environment/environment_holiday/props/train.tscn" id="35_5nwjq"]
 [ext_resource type="PackedScene" uid="uid://bwwc8ydb744gl" path="res://scenes/environment/environment_holiday/trees/tree_snow_b.tscn" id="35_6miv3"]
 [ext_resource type="PackedScene" uid="uid://bk8qqkm0luk0t" path="res://scenes/environment/environment_holiday/props/presents/present_a_cube.tscn" id="36_g2upo"]
@@ -153,6 +154,9 @@ wait_time = 2.0
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=1500000001]
 one_shot = true
+
+[node name="WaveSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("34_wave_sound")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=169379482]
 
