@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://h53fh5qmfti2" path="res://scenes/enemy/enemy.gd" id="1_enemy"]
 [ext_resource type="Resource" uid="uid://b4v1gp8ax2mv3" path="res://scenes/weapons/pistol/resource.tres" id="2_pistol"]
 [ext_resource type="Resource" uid="uid://cnqogjxt1hr5m" path="res://scenes/weapons/shotgun/resource.tres" id="3_shotgun"]
-[ext_resource type="Resource" path="res://scenes/weapons/knife/resource.tres" id="4_knife"]
 [ext_resource type="Resource" path="res://scenes/herb/resource.tres" id="5_herb"]
 [ext_resource type="PackedScene" uid="uid://ct5n6dn10y7ws" path="res://assets/models/enemy/zombie-walker.glb" id="6_cwlon"]
 [ext_resource type="AudioStream" uid="uid://d4ii7khwojs4u" path="res://assets/sounds/sound-zombie.wav" id="7_nbhyu"]
@@ -14,7 +13,7 @@ height = 1.736914
 
 [node name="Enemy" type="CharacterBody3D" unique_id=964924775]
 script = ExtResource("1_enemy")
-weapon_pool = Array[Resource]([ExtResource("2_pistol"), ExtResource("3_shotgun"), ExtResource("4_knife")])
+weapon_pool = Array[Resource]([ExtResource("2_pistol"), ExtResource("3_shotgun")])
 ammo_pool = Array[Resource]([ExtResource("2_pistol"), ExtResource("3_shotgun")])
 item_pool = Array[Resource]([ExtResource("5_herb")])
 

@@ -29,9 +29,14 @@ var curr_item: Resource
 var curr_slot := -1
 var held_object: Node3D
 
+const KNIFE_RESOURCE: Weapon = preload("res://scenes/weapons/knife/resource.tres")
+var knife: Weapon
+
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
+	knife = KNIFE_RESOURCE.make_instance()
+	hold_item(knife, -1)
 	
 	if not InputMap.has_action("shoot"):
 		InputMap.add_action("shoot")
@@ -50,6 +55,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_weapon()
 	elif event.is_action_pressed("reload"):
 		reload_weapon()
+	elif event.is_action_pressed("knife"):
+		equip_knife()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -99,25 +106,28 @@ func add_item(item: Resource) -> bool:
 func equip_inventory_item(slot: int):
 	if not inventory[slot]:
 		return
-	
+	hold_item(inventory[slot], slot)
+
+
+func equip_knife() -> void:
+	if curr_item != knife:
+		hold_item(knife, -1)
+
+
+func hold_item(item: Resource, slot: int) -> void:
 	if held_object:
-		print("previous item: ", curr_item.name)
 		camera.remove_child(held_object)
 		held_object.queue_free()
-		
-	print("Slot: ", slot)
-		
-	curr_item = inventory[slot]
+
+	curr_item = item
 	curr_slot = slot
-		
-	held_object = curr_item.scene.instantiate()
-	if curr_item is Weapon:
-		held_object.weapon_data = curr_item
+
+	held_object = item.scene.instantiate()
+	if item is Weapon:
+		held_object.weapon_data = item
 	held_object.position = Vector3(0.9, held_object.position.y, -0.8)
-	
+
 	camera.add_child(held_object)
-	
-	print("new item: ", curr_item.name)
 	update_ammo_label()
 
 
@@ -132,12 +142,7 @@ func use_herb() -> void:
 	herbs_used += 1
 	heal(curr_item.heal_amount)
 	inventory[curr_slot] = null
-	camera.remove_child(held_object)
-	held_object.queue_free()
-	held_object = null
-	curr_item = null
-	curr_slot = -1
-	update_ammo_label()
+	hold_item(knife, -1)
 
 
 func reload_weapon() -> void:

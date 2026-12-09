@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" path="res://scenes/pickups/herb_pickup.tscn" id="8_herb_pickup"]
 [ext_resource type="Resource" path="res://scenes/herb/resource.tres" id="9_herb"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/ammo_pickup.tscn" id="10_ammo_pickup"]
-[ext_resource type="Resource" path="res://scenes/weapons/knife/resource.tres" id="11_knife"]
 [ext_resource type="Resource" uid="uid://bi7prtsu8dqpj" path="res://scenes/weapons/rifle/resource.tres" id="11_raeie"]
 [ext_resource type="PackedScene" path="res://scenes/pause/pause_menu.tscn" id="12_pause"]
 [ext_resource type="Texture2D" path="res://assets/ui/paper_panel.png" id="13_paper"]
@@ -330,10 +329,6 @@ herb = ExtResource("9_herb")
 [node name="HerbPickup2" parent="." unique_id=1233848316 instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 3)
 herb = ExtResource("9_herb")
-
-[node name="KnifePickup" parent="." unique_id=1102629938 instance=ExtResource("5_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2)
-weapon = ExtResource("11_knife")
 
 [node name="PistolAmmoPickup" parent="." unique_id=347167719 instance=ExtResource("10_ammo_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 1)
