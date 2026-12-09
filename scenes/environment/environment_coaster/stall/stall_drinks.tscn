@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c6lnmahouc8w7"]
+
+[ext_resource type="PackedScene" uid="uid://cle2pdvj0sdwd" path="res://assets/models/environment/environment_coaster/stall/stall-drinks.glb" id="1_wn1ut"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_yhvyr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sk4yo"]
+albedo_texture = ExtResource("2_yhvyr")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(1.0546875, 1.0639648, 1.1713867)
+
+[node name="StallDrinks" type="StaticBody3D" unique_id=1821732223]
+
+[node name="stall-drinks2" parent="." unique_id=877466338 instance=ExtResource("1_wn1ut")]
+
+[node name="stall-drinks" parent="stall-drinks2" index="0" unique_id=1692497301]
+surface_material_override/0 = SubResource("StandardMaterial3D_sk4yo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1052527636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0050910115, 0.54256225, -0.08569336)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="stall-drinks2"]

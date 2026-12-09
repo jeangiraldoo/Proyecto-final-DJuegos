@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c6prytudpa6ap"]
+
+[ext_resource type="PackedScene" uid="uid://28muuv3cmbo2" path="res://assets/models/environment/environment_holiday/props/bench.glb" id="1_fdxdd"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_n2kav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rq56u"]
+albedo_texture = ExtResource("2_n2kav")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(1, 0.7588501, 0.7123413)
+
+[node name="Bench" type="StaticBody3D" unique_id=1957821058]
+
+[node name="bench2" parent="." unique_id=859314904 instance=ExtResource("1_fdxdd")]
+
+[node name="bench" parent="bench2" index="0" unique_id=782638402]
+surface_material_override/0 = SubResource("StandardMaterial3D_rq56u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=644999613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3765564, -0.067230225)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="bench2"]

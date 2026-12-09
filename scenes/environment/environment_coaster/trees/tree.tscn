@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://brl54e43aml4p"]
+
+[ext_resource type="PackedScene" uid="uid://bpkdwn6o2vvj3" path="res://assets/models/environment/environment_coaster/trees/tree.glb" id="1_7bkx0"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_7oo3f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yro4"]
+albedo_texture = ExtResource("2_7oo3f")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b7otu"]
+height = 1.3026123
+radius = 0.29736328
+
+[node name="Tree" type="StaticBody3D" unique_id=602936822]
+
+[node name="tree2" parent="." unique_id=144833532 instance=ExtResource("1_7bkx0")]
+
+[node name="tree" parent="tree2" index="0" unique_id=2046961599]
+surface_material_override/0 = SubResource("StandardMaterial3D_5yro4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1780723653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66461647, 0)
+shape = SubResource("CylinderShape3D_b7otu")
+
+[editable path="tree2"]

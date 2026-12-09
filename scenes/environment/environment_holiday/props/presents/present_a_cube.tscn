@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bk8qqkm0luk0t"]
+
+[ext_resource type="PackedScene" uid="uid://su86wmb1mc31" path="res://assets/models/environment/environment_holiday/props/presents/present-a-cube.glb" id="1_ax6p1"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_517hp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77tan"]
+albedo_texture = ExtResource("2_517hp")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(0.40625, 0.4991455, 0.4413452)
+
+[node name="present-a-cube" type="StaticBody3D" unique_id=1022144829]
+
+[node name="present-a-cube2" parent="." unique_id=1977568863 instance=ExtResource("1_ax6p1")]
+
+[node name="present-a-cube" parent="present-a-cube2" index="0" unique_id=954128251]
+surface_material_override/0 = SubResource("StandardMaterial3D_77tan")
+
+[node name="lid" parent="present-a-cube2/present-a-cube" index="0" unique_id=1164179953]
+surface_material_override/0 = SubResource("StandardMaterial3D_77tan")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=943024017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017578125, 0.25042725, 0.0077209473)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="present-a-cube2"]

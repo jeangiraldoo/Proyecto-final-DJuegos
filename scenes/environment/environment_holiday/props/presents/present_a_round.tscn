@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3hk5hwja60uo"]
+
+[ext_resource type="PackedScene" uid="uid://cpamog621w0tp" path="res://assets/models/environment/environment_holiday/props/presents/present-a-round.glb" id="1_3yffg"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_8vm6d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odaao"]
+albedo_texture = ExtResource("2_8vm6d")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b7otu"]
+height = 0.3829956
+radius = 0.31445313
+
+[node name="present_a_round" type="StaticBody3D" unique_id=1701255332]
+
+[node name="present-a-round2" parent="." unique_id=1059712371 instance=ExtResource("1_3yffg")]
+
+[node name="present-a-round" parent="present-a-round2" index="0" unique_id=1164061346]
+surface_material_override/0 = SubResource("StandardMaterial3D_odaao")
+
+[node name="lid" parent="present-a-round2/present-a-round" index="0" unique_id=429282080]
+surface_material_override/0 = SubResource("StandardMaterial3D_odaao")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=788525396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21524048, 0)
+shape = SubResource("CylinderShape3D_b7otu")
+
+[editable path="present-a-round2"]

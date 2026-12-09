@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://v58fg16gcv3m"]
+
+[ext_resource type="Script" uid="uid://djstavshsla0o" path="res://scenes/environment/environment_holiday/props/lights/guirnalda_luces_unicolor.gd" id="1_bj50c"]
+[ext_resource type="PackedScene" uid="uid://dbxpmqqiwwyyt" path="res://assets/models/environment/environment_holiday/props/lights/lights-colored.glb" id="1_j52rl"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_bj50c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n86c6"]
+albedo_texture = ExtResource("2_bj50c")
+
+[node name="GuirnaldaLuces" type="Node3D" unique_id=508068254]
+script = ExtResource("1_bj50c")
+
+[node name="lights-colored2" parent="." unique_id=919289429 instance=ExtResource("1_j52rl")]
+
+[node name="lights-colored" parent="lights-colored2" index="0" unique_id=1216427773]
+surface_material_override/0 = SubResource("StandardMaterial3D_n86c6")
+
+[node name="Luces" type="Node3D" parent="." unique_id=1279993851]
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Luces" unique_id=779203897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35727552, 0.13854873, -0.049705848)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Luces" unique_id=169214752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35727552, 0.13854873, 0.06864506)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Luces" unique_id=1314416251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17625083, 0.06678924, -0.052700892)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Luces" unique_id=771184818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17625083, 0.06678924, 0.049210384)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Luces" unique_id=1008060845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014051124, 0.04902172, 0.06864506)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Luces" unique_id=1960630893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044579804, 0.04902172, -0.04326211)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Luces" unique_id=895396815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17262591, 0.063127525, 0.05209768)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Luces" unique_id=828808344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1896301, 0.06312754, -0.04668866)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Luces" unique_id=368504896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37490833, 0.12931016, -0.03858289)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces" unique_id=1962353047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3631103, 0.12931016, 0.06864506)
+light_color = Color(0.14509805, 0.74509805, 0.9529412, 1)
+light_energy = 1.5
+omni_range = 3.5
+
+[editable path="lights-colored2"]

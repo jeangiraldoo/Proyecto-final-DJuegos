@@ -13,7 +13,15 @@
 [ext_resource type="Resource" path="res://scenes/herb/resource.tres" id="9_herb"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/ammo_pickup.tscn" id="10_ammo_pickup"]
 [ext_resource type="Resource" path="res://scenes/weapons/knife/resource.tres" id="11_knife"]
+[ext_resource type="Resource" uid="uid://bi7prtsu8dqpj" path="res://scenes/weapons/rifle/resource.tres" id="11_raeie"]
 [ext_resource type="PackedScene" path="res://scenes/pause/pause_menu.tscn" id="12_pause"]
+[ext_resource type="PackedScene" uid="uid://c6lnmahouc8w7" path="res://scenes/environment/environment_coaster/stall/stall_drinks.tscn" id="16_pg34l"]
+[ext_resource type="PackedScene" uid="uid://dx88gfd8h8mc6" path="res://scenes/environment/environment_coaster/stall/stall_food.tscn" id="17_m4h2d"]
+[ext_resource type="PackedScene" uid="uid://dhome1lxll3g4" path="res://scenes/environment/environment_coaster/stall/stall_information.tscn" id="18_p8abn"]
+[ext_resource type="PackedScene" uid="uid://u72sb7ouef3v" path="res://scenes/environment/environment_coaster/stall/stall_toilets.tscn" id="19_s17dp"]
+[ext_resource type="PackedScene" uid="uid://c1dne3xux7pk1" path="res://scenes/environment/environment_coaster/trees/tree_large.tscn" id="20_37hlw"]
+[ext_resource type="PackedScene" uid="uid://brl54e43aml4p" path="res://scenes/environment/environment_coaster/trees/tree.tscn" id="21_6llfj"]
+[ext_resource type="PackedScene" uid="uid://c6prytudpa6ap" path="res://scenes/environment/environment_holiday/props/bench.tscn" id="22_m4h2d"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -53,6 +61,7 @@ enemy_scene = ExtResource("3_enemy")
 [node name="Ground" type="StaticBody3D" parent="." unique_id=277246219]
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=708966698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15117812)
 material_override = SubResource("Material_ground")
 mesh = SubResource("PlaneMesh_ground")
 
@@ -79,20 +88,19 @@ offset_right = 200.0
 offset_bottom = 46.0
 text = "Kills: 0"
 
-[node name="HealthBar" type="ProgressBar" parent="UI"]
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=97405582]
 offset_left = 20.0
 offset_top = 52.0
 offset_right = 260.0
 offset_bottom = 76.0
-max_value = 100.0
 value = 100.0
 show_percentage = false
 
-[node name="GameOverLayer" type="CanvasLayer" parent="."]
-layer = 10
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1546028568]
 process_mode = 3
+layer = 10
 
-[node name="GameOver" type="ColorRect" parent="GameOverLayer"]
+[node name="GameOver" type="ColorRect" parent="GameOverLayer" unique_id=873004915]
 process_mode = 3
 visible = false
 anchors_preset = 15
@@ -102,7 +110,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7)
 
-[node name="CenterContainer" type="CenterContainer" parent="GameOverLayer/GameOver"]
+[node name="CenterContainer" type="CenterContainer" parent="GameOverLayer/GameOver" unique_id=353358336]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,21 +118,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameOverLayer/GameOver/CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverLayer/GameOver/CenterContainer" unique_id=53916846]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=201704734]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="KillsLabel" type="Label" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=1022176726]
 layout_mode = 2
 text = "Kills: 0"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="GameOverLayer/GameOver/CenterContainer/VBoxContainer" unique_id=117635937]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 text = "Restart"
@@ -132,37 +140,81 @@ text = "Restart"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470176553]
 environment = SubResource("Environment_ktem7")
 
-[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]
+[node name="PauseMenu" parent="." unique_id=383637677 instance=ExtResource("12_pause")]
 
-[node name="ShotgunPickup" parent="." instance=ExtResource("5_pickup")]
+[node name="ShotgunPickup" parent="." unique_id=1989646041 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -4)
 weapon = ExtResource("6_shotgun")
 
-[node name="PistolPickup" parent="." instance=ExtResource("5_pickup")]
+[node name="PistolPickup" parent="." unique_id=2033792910 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4)
 weapon = ExtResource("7_pistol")
 
-[node name="HerbPickup" parent="." instance=ExtResource("8_herb_pickup")]
+[node name="RiflePickup" parent="." unique_id=1746748313 instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -6.825705)
+weapon = ExtResource("11_raeie")
+
+[node name="HerbPickup" parent="." unique_id=816199133 instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -7)
 herb = ExtResource("9_herb")
 
-[node name="HerbPickup2" parent="." instance=ExtResource("8_herb_pickup")]
+[node name="HerbPickup2" parent="." unique_id=1233848316 instance=ExtResource("8_herb_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 3)
 herb = ExtResource("9_herb")
 
-[node name="KnifePickup" parent="." instance=ExtResource("5_pickup")]
+[node name="KnifePickup" parent="." unique_id=1102629938 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2)
 weapon = ExtResource("11_knife")
 
-[node name="PistolAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+[node name="PistolAmmoPickup" parent="." unique_id=347167719 instance=ExtResource("10_ammo_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 1)
 weapon = ExtResource("7_pistol")
-amount = 12
 
-[node name="ShotgunAmmoPickup" parent="." instance=ExtResource("10_ammo_pickup")]
+[node name="ShotgunAmmoPickup" parent="." unique_id=1622061098 instance=ExtResource("10_ammo_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, 1)
 weapon = ExtResource("6_shotgun")
 amount = 6
+
+[node name="Stall" type="Node3D" parent="." unique_id=509801307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 3)
+
+[node name="StallDrinks" parent="Stall" unique_id=1821732223 instance=ExtResource("16_pg34l")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 12.622564, -0.1, -3.3353388)
+
+[node name="StallFood" parent="Stall" unique_id=998680673 instance=ExtResource("17_m4h2d")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 7.835408, -0.1, -2.9994793)
+
+[node name="StallInformation" parent="Stall" unique_id=1942654977 instance=ExtResource("18_p8abn")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -2.7176752, -0.16452643, 7.6687756)
+
+[node name="StallToilets" parent="Stall" unique_id=848510837 instance=ExtResource("19_s17dp")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -2.4990945, -0.1, 12.688989)
+
+[node name="Tree" type="Node3D" parent="." unique_id=1084751614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5063915, 0, 3.648058)
+
+[node name="TreeLarge" parent="Tree" unique_id=2078127354 instance=ExtResource("20_37hlw")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -2.027751, 1.1920929e-07, -2.4702299)
+
+[node name="TreeLarge3" parent="Tree" unique_id=197020024 instance=ExtResource("20_37hlw")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -1.3984756, 1.1920929e-07, 1.0499172)
+
+[node name="TreeLarge2" parent="Tree" unique_id=499115318 instance=ExtResource("20_37hlw")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -4.5971828, 1.1920929e-07, 1.3723822)
+
+[node name="Tree2" parent="Tree" unique_id=602936822 instance=ExtResource("21_6llfj")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 3.298356, 1.1920929e-07, 2.8991613)
+
+[node name="Bench" type="Node3D" parent="." unique_id=1353673956]
+
+[node name="Bench3" parent="Bench" unique_id=1957821058 instance=ExtResource("22_m4h2d")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 10.4206, 0, 0.13967752)
+
+[node name="Bench4" parent="Bench" unique_id=1385843584 instance=ExtResource("22_m4h2d")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 4.1633077, 0, -0.99702597)
+
+[node name="Bench2" parent="Bench" unique_id=1149579032 instance=ExtResource("22_m4h2d")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0, 0, 3.8555574)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

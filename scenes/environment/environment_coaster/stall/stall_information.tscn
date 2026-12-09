@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dhome1lxll3g4"]
+
+[ext_resource type="PackedScene" uid="uid://cgdpfanfho53f" path="res://assets/models/environment/environment_coaster/stall/stall-information.glb" id="1_f075m"]
+[ext_resource type="Texture2D" uid="uid://cxvin61c3qq2v" path="res://assets/textures/environment/coaster_setting/colormapcoast.png" id="2_si2qx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o30rg"]
+albedo_texture = ExtResource("2_si2qx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(1, 1, 1.0725098)
+
+[node name="StallInformation" type="StaticBody3D" unique_id=1942654977]
+
+[node name="stall-information2" parent="." unique_id=564853787 instance=ExtResource("1_f075m")]
+
+[node name="stall-information" parent="stall-information2" index="0" unique_id=940833480]
+surface_material_override/0 = SubResource("StandardMaterial3D_o30rg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=339547991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50811493, -0.036254883)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="stall-information2"]

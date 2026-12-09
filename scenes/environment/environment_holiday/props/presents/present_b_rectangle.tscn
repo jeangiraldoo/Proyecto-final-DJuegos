@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b8kn8btcaques"]
+
+[ext_resource type="PackedScene" uid="uid://b02qtqjnp1ytb" path="res://assets/models/environment/environment_holiday/props/presents/present-b-rectangle.glb" id="1_46808"]
+[ext_resource type="Texture2D" uid="uid://do2nuj8pklfbs" path="res://assets/textures/environment/snow_setting/kenney-holiday.png" id="2_c1x6w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gqil6"]
+albedo_texture = ExtResource("2_c1x6w")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
+size = Vector3(0.5753174, 0.4008789, 0.45983887)
+
+[node name="present_b_rectangle" type="StaticBody3D" unique_id=1110778894]
+
+[node name="present-b-rectangle2" parent="." unique_id=852327301 instance=ExtResource("1_46808")]
+
+[node name="present-b-rectangle" parent="present-b-rectangle2" index="0" unique_id=924941348]
+surface_material_override/0 = SubResource("StandardMaterial3D_gqil6")
+
+[node name="lid" parent="present-b-rectangle2/present-b-rectangle" index="0" unique_id=362562121]
+surface_material_override/0 = SubResource("StandardMaterial3D_gqil6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=955358930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024841309, 0.2121582, -0.0005493164)
+shape = SubResource("BoxShape3D_b7otu")
+
+[editable path="present-b-rectangle2"]
