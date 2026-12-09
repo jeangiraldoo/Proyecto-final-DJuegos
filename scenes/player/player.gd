@@ -20,6 +20,9 @@ var herbs_used := 0
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var ammo_label: Label = $CanvasLayer/AmmoLabel
+@onready var prompt_label: Label = $CanvasLayer/PromptLabel
+
+var nearby_pickups: Array = []
 
 const INVENTORY_ACTIONS := ["num_one", "num_two", "num_three", "num_four", "num_five", "num_six", "num_seven", "num_eight", "num_nine"]
 
@@ -76,6 +79,24 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		dead = true
 		died.emit()
+
+
+func register_pickup(pickup: Node) -> void:
+	if not nearby_pickups.has(pickup):
+		nearby_pickups.append(pickup)
+	update_prompt()
+
+
+func unregister_pickup(pickup: Node) -> void:
+	nearby_pickups.erase(pickup)
+	update_prompt()
+
+
+func update_prompt() -> void:
+	if nearby_pickups.is_empty():
+		prompt_label.text = ""
+	else:
+		prompt_label.text = nearby_pickups.back().prompt_text()
 
 
 func add_weapon(weapon: Weapon) -> bool:
