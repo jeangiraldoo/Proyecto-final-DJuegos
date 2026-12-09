@@ -122,7 +122,7 @@ shape = SubResource("BoxShape_ground")
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1388267340 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.970994, 1, 41.076836)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Player" unique_id=545819893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)

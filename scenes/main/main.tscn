@@ -15,12 +15,13 @@
 [ext_resource type="PackedScene" path="res://scenes/pickups/ammo_pickup.tscn" id="10_ammo_pickup"]
 [ext_resource type="Resource" uid="uid://bi7prtsu8dqpj" path="res://scenes/weapons/rifle/resource.tres" id="11_raeie"]
 [ext_resource type="PackedScene" path="res://scenes/pause/pause_menu.tscn" id="12_pause"]
-[ext_resource type="Texture2D" path="res://assets/ui/paper_panel.png" id="13_paper"]
+[ext_resource type="Texture2D" uid="uid://cmara8gxdgvrr" path="res://assets/ui/paper_panel.png" id="13_paper"]
 [ext_resource type="PackedScene" uid="uid://c6lnmahouc8w7" path="res://scenes/environment/environment_coaster/stall/stall_drinks.tscn" id="16_pg34l"]
 [ext_resource type="PackedScene" uid="uid://dx88gfd8h8mc6" path="res://scenes/environment/environment_coaster/stall/stall_food.tscn" id="17_m4h2d"]
 [ext_resource type="PackedScene" uid="uid://dhome1lxll3g4" path="res://scenes/environment/environment_coaster/stall/stall_information.tscn" id="18_p8abn"]
 [ext_resource type="PackedScene" uid="uid://u72sb7ouef3v" path="res://scenes/environment/environment_coaster/stall/stall_toilets.tscn" id="19_s17dp"]
 [ext_resource type="PackedScene" uid="uid://c1dne3xux7pk1" path="res://scenes/environment/environment_coaster/trees/tree_large.tscn" id="20_37hlw"]
+[ext_resource type="PackedScene" path="res://scenes/inventory/inventory_menu.tscn" id="20_inventory"]
 [ext_resource type="PackedScene" uid="uid://d0a5qaqd6os7h" path="res://scenes/environment/environment_coaster/stall/park_entrance.tscn" id="20_rofvo"]
 [ext_resource type="PackedScene" uid="uid://brl54e43aml4p" path="res://scenes/environment/environment_coaster/trees/tree.tscn" id="21_6llfj"]
 [ext_resource type="PackedScene" uid="uid://c6prytudpa6ap" path="res://scenes/environment/environment_holiday/props/bench.tscn" id="22_m4h2d"]
@@ -38,7 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://bk66d5db60qb" path="res://scenes/environment/environment_holiday/houses/large_house.tscn" id="32_tbnf8"]
 [ext_resource type="PackedScene" uid="uid://dln1a3tj0g3t" path="res://scenes/environment/environment_holiday/props/lights/guirnalda_luces_unicolor_green.tscn" id="33_pd34m"]
 [ext_resource type="PackedScene" uid="uid://dc6eyeipn250m" path="res://scenes/environment/environment_holiday/houses/small_house.tscn" id="33_r1bmu"]
-[ext_resource type="AudioStream" path="res://assets/audio/wave_start.wav" id="34_wave_sound"]
+[ext_resource type="AudioStream" uid="uid://bvbxdu3uo7xj7" path="res://assets/audio/wave_start.wav" id="34_wave_sound"]
 [ext_resource type="PackedScene" uid="uid://rqxg856b6x3u" path="res://scenes/environment/environment_holiday/props/train.tscn" id="35_5nwjq"]
 [ext_resource type="PackedScene" uid="uid://bwwc8ydb744gl" path="res://scenes/environment/environment_holiday/trees/tree_snow_b.tscn" id="35_6miv3"]
 [ext_resource type="PackedScene" uid="uid://bk8qqkm0luk0t" path="res://scenes/environment/environment_holiday/props/presents/present_a_cube.tscn" id="36_g2upo"]
@@ -55,7 +56,6 @@
 [ext_resource type="PackedScene" uid="uid://d20rh0ec6yjhk" path="res://scenes/environment/environment_holiday/props/snowman/snowman_hat.tscn" id="48_o8kno"]
 [ext_resource type="PackedScene" uid="uid://b2i00sc6j5i6y" path="res://scenes/environment/environment_holiday/props/snow/snow_bunker.tscn" id="49_7ahn0"]
 [ext_resource type="PackedScene" uid="uid://dcc2ovh1o8muc" path="res://scenes/environment/environment_holiday/props/snowman/snowman.tscn" id="53_o8kno"]
-[ext_resource type="PackedScene" path="res://scenes/inventory/inventory_menu.tscn" id="20_inventory"]
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.5, 0.5, 0.5, 1)
@@ -102,20 +102,20 @@ volumetric_fog_albedo = Color(0.7331841, 0.73318416, 0.73318416, 1)
 volumetric_fog_emission_energy = 0.3
 volumetric_fog_sky_affect = 0.383
 
+[sub_resource type="Theme" id="Theme_scoreboard"]
+Label/colors/font_color = Color(0.4, 0.35, 0.32, 1)
+Label/font_sizes/font_size = 22
+
 [sub_resource type="StyleBoxTexture" id="Style_scoreboard"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 40.0
 texture = ExtResource("13_paper")
 texture_margin_left = 40.0
 texture_margin_top = 40.0
 texture_margin_right = 40.0
 texture_margin_bottom = 40.0
-content_margin_left = 48.0
-content_margin_top = 36.0
-content_margin_right = 48.0
-content_margin_bottom = 40.0
-
-[sub_resource type="Theme" id="Theme_scoreboard"]
-Label/colors/font_color = Color(0.4, 0.35, 0.32, 1)
-Label/font_sizes/font_size = 22
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b7otu"]
 size = Vector3(12.97963, 1.6259766, 0.34960938)
@@ -139,7 +139,7 @@ shape = SubResource("BoxShape_ground")
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1388267340 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.227829, 1, -27.690006)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Player" unique_id=545819893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
@@ -155,12 +155,37 @@ wait_time = 2.0
 [node name="WaveTimer" type="Timer" parent="." unique_id=1500000001]
 one_shot = true
 
-[node name="WaveSound" type="AudioStreamPlayer" parent="."]
+[node name="WaveSound" type="AudioStreamPlayer" parent="." unique_id=1162446990]
 stream = ExtResource("34_wave_sound")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=169379482]
 
+[node name="MissionLabel" type="Label" parent="UI" unique_id=1500000003]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -60.0
+offset_right = 260.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 56
+text = "Mission: survive"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionTimer" type="Timer" parent="UI" unique_id=1500000004]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
 [node name="WaveLabel" type="Label" parent="UI" unique_id=1500000002]
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -220.0
@@ -229,9 +254,8 @@ environment = SubResource("Environment_ktem7")
 layer = 6
 visible = false
 
-[node name="Panel" type="PanelContainer" parent="ScoreboardLayer"]
-theme = SubResource("Theme_scoreboard")
-theme_override_styles/panel = SubResource("Style_scoreboard")
+[node name="Panel" type="PanelContainer" parent="ScoreboardLayer" unique_id=1490521825]
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -242,80 +266,82 @@ offset_right = 260.0
 offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_scoreboard")
+theme_override_styles/panel = SubResource("Style_scoreboard")
 
-[node name="VBox" type="VBoxContainer" parent="ScoreboardLayer/Panel"]
+[node name="VBox" type="VBoxContainer" parent="ScoreboardLayer/Panel" unique_id=1351522065]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="ScoreboardLayer/Panel/VBox"]
+[node name="Title" type="Label" parent="ScoreboardLayer/Panel/VBox" unique_id=1173378132]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.4, 0.38, 1)
 theme_override_font_sizes/font_size = 40
 text = "STATISTICS"
 horizontal_alignment = 1
 
-[node name="Divider" type="HSeparator" parent="ScoreboardLayer/Panel/VBox"]
+[node name="Divider" type="HSeparator" parent="ScoreboardLayer/Panel/VBox" unique_id=2098029805]
 layout_mode = 2
 
-[node name="Grid" type="GridContainer" parent="ScoreboardLayer/Panel/VBox"]
+[node name="Grid" type="GridContainer" parent="ScoreboardLayer/Panel/VBox" unique_id=467010636]
 layout_mode = 2
-columns = 2
 theme_override_constants/h_separation = 60
 theme_override_constants/v_separation = 10
+columns = 2
 
-[node name="WaveName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="WaveName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=375169852]
 layout_mode = 2
 text = "Wave"
 
-[node name="WaveValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="WaveValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=214767883]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.5, 0.42, 0.38, 1)
 text = "0"
+horizontal_alignment = 2
 
-[node name="KillsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="KillsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=488597404]
 layout_mode = 2
 text = "Kills"
 
-[node name="KillsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="KillsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=1129741042]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.5, 0.42, 0.38, 1)
 text = "0"
+horizontal_alignment = 2
 
-[node name="ShotsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="ShotsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=209827267]
 layout_mode = 2
 text = "Shots Fired"
 
-[node name="ShotsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="ShotsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=648838477]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.5, 0.42, 0.38, 1)
 text = "0"
+horizontal_alignment = 2
 
-[node name="HerbsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="HerbsName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=961489625]
 layout_mode = 2
 text = "Herbs Used"
 
-[node name="HerbsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="HerbsValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=1013325881]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.5, 0.42, 0.38, 1)
 text = "0"
+horizontal_alignment = 2
 
-[node name="TimeName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="TimeName" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=337929034]
 layout_mode = 2
 text = "Time Survived"
 
-[node name="TimeValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid"]
+[node name="TimeValue" type="Label" parent="ScoreboardLayer/Panel/VBox/Grid" unique_id=1157823601]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.5, 0.42, 0.38, 1)
 text = "00:00"
+horizontal_alignment = 2
 
 [node name="PauseMenu" parent="." unique_id=383637677 instance=ExtResource("12_pause")]
 
-[node name="InventoryMenu" parent="." instance=ExtResource("20_inventory")]
+[node name="InventoryMenu" parent="." unique_id=515060967 instance=ExtResource("20_inventory")]
 
 [node name="ShotgunPickup" parent="." unique_id=1989646041 instance=ExtResource("5_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -4)
@@ -807,4 +833,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.465827, 0, -15.202539)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]
+[connection signal="timeout" from="UI/MissionTimer" to="." method="_on_mission_timer_timeout"]
 [connection signal="pressed" from="GameOverLayer/GameOver/CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

@@ -8,6 +8,7 @@ extends Node3D
 
 const ROMAN_VALUES := [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
 const ROMAN_SYMBOLS := ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
+const PISTOL_RESOURCE: Weapon = preload("res://scenes/weapons/pistol/resource.tres")
 
 var kills := 0
 var wave := 0
@@ -16,6 +17,7 @@ var enemies_alive := 0
 var time_survived := 0.0
 
 @onready var player: Player = $Player
+@onready var mission_label: Label = $UI/MissionLabel
 @onready var wave_label: Label = $UI/WaveLabel
 @onready var scoreboard: CanvasLayer = $ScoreboardLayer
 @onready var score_wave: Label = $ScoreboardLayer/Panel/VBox/Grid/WaveValue
@@ -34,6 +36,9 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	health_bar.max_value = player.max_health
 	health_bar.value = player.health
+	player.add_weapon(PISTOL_RESOURCE)
+	var mission_tween := create_tween()
+	mission_tween.tween_property(mission_label, "modulate:a", 1.0, 1.0)
 	start_next_wave()
 
 
@@ -92,6 +97,12 @@ func _on_enemy_died() -> void:
 	enemies_alive -= 1
 	if enemies_alive == 0 and enemies_to_spawn == 0:
 		$WaveTimer.start(break_time)
+
+
+func _on_mission_timer_timeout() -> void:
+	var tween := create_tween()
+	tween.tween_property(mission_label, "modulate:a", 0.0, 1.5)
+	tween.tween_callback(mission_label.hide)
 
 
 func _on_wave_timer_timeout() -> void:
