@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cuofkxo8gus6f" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-overhang-door-rotate.glb" id="11_odb8v"]
 [ext_resource type="Script" uid="uid://b3lldvgobm8eu" path="res://scenes/environment/environment_holiday/houses/cabin_overhang_door_rotate.gd" id="12_8268y"]
 [ext_resource type="PackedScene" uid="uid://c3ugmymturr71" path="res://assets/models/environment/environment_holiday/houses/large_house/cabin-wall.glb" id="13_8268y"]
+[ext_resource type="AudioStream" uid="uid://bag36uvxh7351" path="res://assets/sounds/door-open-02.wav" id="13_gler5"]
 [ext_resource type="PackedScene" uid="uid://6e5bx8prcfoe" path="res://assets/models/environment/environment_holiday/houses/large_house/lantern-hanging.glb" id="14_yey8c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6w5b"]
@@ -202,6 +203,11 @@ material_override = SubResource("StandardMaterial3D_6lke0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cabin-overhang-door-rotate2/cabin-overhang-door-rotate/door/StaticBody3D" unique_id=1142886173]
 transform = Transform3D(0.18089087, 0, -0.9835043, 0, 1, 0, 0.9835043, 0, 0.18089087, 0.2609052, 0.4308014, -0.040504098)
 shape = SubResource("BoxShape3D_56g2m")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="cabin-overhang-door-rotate2/cabin-overhang-door-rotate/door" index="1" unique_id=1734294577]
+stream = ExtResource("13_gler5")
+unit_size = 5.0
+max_distance = 18.0
 
 [node name="Area3D" type="Area3D" parent="cabin-overhang-door-rotate2" unique_id=1892333037]
 
