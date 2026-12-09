@@ -21,6 +21,7 @@ var herbs_used := 0
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var ammo_label: Label = $CanvasLayer/AmmoLabel
 @onready var prompt_label: Label = $CanvasLayer/PromptLabel
+@onready var walk_sound: AudioStreamPlayer = $WalkSound
 
 var nearby_pickups: Array = []
 
@@ -208,9 +209,13 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
+		if is_on_floor() and not walk_sound.playing:
+			walk_sound.play()
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
 		velocity.z = move_toward(velocity.z, 0.0, speed)
+		if walk_sound.playing:
+			walk_sound.stop()
 
 	move_and_slide()
 
