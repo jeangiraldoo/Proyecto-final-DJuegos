@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn4pe5kspo80p"]
 
 [ext_resource type="Script" uid="uid://b07jbfd75b7yw" path="res://scenes/weapons/pistol/script.gd" id="1_unxgq"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol_sound.wav" id="2_shotsound"]
 
 [sub_resource type="StandardMaterial3D" id="Material_gun"]
 albedo_color = Color(0.1, 0.1, 0.1, 1)
@@ -14,3 +15,7 @@ script = ExtResource("1_unxgq")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2096390233]
 material_override = SubResource("Material_gun")
 mesh = SubResource("BoxMesh_gun")
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_shotsound")
+volume_db = -14.0

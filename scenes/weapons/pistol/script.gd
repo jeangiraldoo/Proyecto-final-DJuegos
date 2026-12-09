@@ -3,6 +3,7 @@ extends Node3D
 var weapon_data: Weapon
 
 func shoot(camera: Camera3D, player: CharacterBody3D) -> void:
+	$ShotSound.play()
 	var from := camera.global_position
 	var to := from - camera.global_basis.z * 100.0
 	var query := PhysicsRayQueryParameters3D.create(from, to)
